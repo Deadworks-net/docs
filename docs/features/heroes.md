@@ -123,4 +123,5 @@ if (HeroTypeExtensions.TryParse("hero_inferno", out var hero))
 
 - [Players](players): controllers, pawns and teams
 - [Abilities & items](abilities): give items and change abilities
+- [Animation](animation): override a hero's pose and animation speed
 - [Hero database](https://deadworks.net/db/heroes): every hero and its `Heroes` value

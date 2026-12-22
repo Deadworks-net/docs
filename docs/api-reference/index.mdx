@@ -8,7 +8,7 @@ slug: "/api-reference"
 
 # API Reference
 
-Every public type in `DeadworksManaged.Api`, generated from the Deadworks source at commit [`65fee60`](https://github.com/Deadworks-net/deadworks/tree/65fee60e). Each member lists its signature and a link to its source. If you're new to Deadworks, start with the [Features](/features/commands) pages instead; they show how to do common things.
+Every public type in `DeadworksManaged.Api`, generated from the Deadworks source at commit [`79d46e0`](https://github.com/Deadworks-net/deadworks/tree/79d46e00). Each member lists its signature and a link to its source. If you're new to Deadworks, start with the [Features](/features/commands) pages instead; they show how to do common things.
 
 ## Plugin
 
@@ -64,13 +64,13 @@ Every public type in `DeadworksManaged.Api`, generated from the Deadworks source
 | [`CPointWorldText`](/api-reference/entities/cpointworldtext) | Wraps the point_worldtext entity - a world-space text panel rendered in 3D. |
 | [`CTakeDamageInfo`](/api-reference/entities/ctakedamageinfo) | Wraps the native CTakeDamageInfo damage descriptor. Can be owned (created via constructor, must be Disposed) or non-owning (obtained from an OnTakeDamage hook). Exposes attacker, inflictor, ability, damage amount, type, and flags. |
 | [`Entities`](/api-reference/entities/entities) | Queries over the server's entity list. |
-| [`EntityData&lt;T>`](/api-reference/entities/entitydata) | Dictionary-like store that associates arbitrary per-entity data with entities by their handle. Automatically removes entries when an entity is deleted. |
+| [`EntityData<T>`](/api-reference/entities/entitydata) | Dictionary-like store that associates arbitrary per-entity data with entities by their handle. Automatically removes entries when an entity is deleted. |
 | [`HeroTypeExtensions`](/api-reference/entities/herotypeextensions) | Extension methods for converting [`Heroes`](/api-reference/enums/heroes) enum values to/from hero name strings and fetching VData. |
 | [`NativeEntity`](/api-reference/entities/nativeentity) | Base class for all managed wrappers around native C++ entity/object pointers. |
 | [`PlayerDataGlobal`](/api-reference/entities/playerdataglobal) | Wraps the networked PlayerDataGlobal_t struct on a player controller - provides read access to stats like kills, gold, level, and damage. |
 | [`Players`](/api-reference/entities/players) | Static helpers to enumerate all connected player controllers and pawns. |
-| [`SchemaAccessor&lt;T>`](/api-reference/entities/schemaaccessor) | Reads and writes a single networked schema field of type `T`. Resolves the field offset once on first access and caches it. Use UTF-8 string literals (`"ClassName"u8`) for `className` and `fieldName`. |
-| [`SchemaArrayAccessor&lt;T>`](/api-reference/entities/schemaarrayaccessor) | Schema accessor for array-typed fields. Reads/writes at offset + index * sizeof(T). |
+| [`SchemaAccessor<T>`](/api-reference/entities/schemaaccessor) | Reads and writes a single networked schema field of type `T`. Resolves the field offset once on first access and caches it. Use UTF-8 string literals (`"ClassName"u8`) for `className` and `fieldName`. |
+| [`SchemaArrayAccessor<T>`](/api-reference/entities/schemaarrayaccessor) | Schema accessor for array-typed fields. Reads/writes at offset + index * sizeof(T). |
 | [`SchemaStringAccessor`](/api-reference/entities/schemastringaccessor) | Write-only schema accessor for CUtlSymbolLarge (string) fields. Calls native SetSchemaString. |
 
 ## Events
@@ -156,12 +156,12 @@ Every public type in `DeadworksManaged.Api`, generated from the Deadworks source
 
 | Type | Description |
 |------|-------------|
-| [`IncomingMessageContext&lt;T>`](/api-reference/networking/incomingmessagecontext) | Carries a client→server net message along with its sender. Passed to handlers registered via `NetMessages.HookIncoming&lt;T&gt;`. |
+| [`IncomingMessageContext<T>`](/api-reference/networking/incomingmessagecontext) | Carries a client→server net message along with its sender. Passed to handlers registered via [`NetMessages.HookIncoming<T>`](/api-reference/networking/netmessages#hookincoming). |
 | [`NetMessageDirection`](/api-reference/networking/netmessagedirection) | Whether the message is travelling from client→server (Incoming) or server→client (Outgoing). |
-| [`NetMessageHandlerAttribute`](/api-reference/networking/netmessagehandlerattribute) | Marks a method as a handler for one or more net message types. Applied alongside `NetMessages.HookIncoming&lt;T&gt;` or `NetMessages.HookOutgoing&lt;T&gt;` registrations. |
+| [`NetMessageHandlerAttribute`](/api-reference/networking/netmessagehandlerattribute) | Marks a method as a handler for one or more net message types. Applied alongside [`NetMessages.HookIncoming<T>`](/api-reference/networking/netmessages#hookincoming) or [`NetMessages.HookOutgoing<T>`](/api-reference/networking/netmessages#hookoutgoing) registrations. |
 | [`NetMessageRegistry`](/api-reference/networking/netmessageregistry) | Maps protobuf message types to the network message IDs the engine registered them under. Used internally by the net message send/hook system; also exposes manual registration for custom message types. |
 | [`NetMessages`](/api-reference/networking/netmessages) | Entry point for sending and hooking Source 2 network messages. Messages are identified by their protobuf type; IDs are resolved via [`NetMessageRegistry`](/api-reference/networking/netmessageregistry). |
-| [`OutgoingMessageContext&lt;T>`](/api-reference/networking/outgoingmessagecontext) | Carries a server→client net message along with its destination recipients. Passed to handlers registered via `NetMessages.HookOutgoing&lt;T&gt;`. |
+| [`OutgoingMessageContext<T>`](/api-reference/networking/outgoingmessagecontext) | Carries a server→client net message along with its destination recipients. Passed to handlers registered via [`NetMessages.HookOutgoing<T>`](/api-reference/networking/netmessages#hookoutgoing). |
 | [`RecipientFilter`](/api-reference/networking/recipientfilter) | Bitmask of player slots that should receive a net message. Each bit position corresponds to a player slot index. |
 
 ## Sound
@@ -213,6 +213,20 @@ Every public type in `DeadworksManaged.Api`, generated from the Deadworks source
 | [`SphereTrace`](/api-reference/tracing/spheretrace) | Shape data for a sphere trace at a fixed center point. |
 | [`Trace`](/api-reference/tracing/trace) | Static API for VPhys2 ray and shape casting. All methods are no-ops if the physics query system is not yet ready. |
 | [`TraceResult`](/api-reference/tracing/traceresult) | Simplified trace result returned by [`Trace.Ray`](/api-reference/tracing/trace#ray). Contains the hit position, fraction, and full [`CGameTrace`](/api-reference/tracing/cgametrace) data. |
+
+## Animation
+
+| Type | Description |
+|------|-------------|
+| [`AnimGraph`](/api-reference/animation/animgraph) | The animation graph (AnimGraph2) that poses an entity, such as a hero. Get one from [`CBaseEntity.AnimGraph`](/api-reference/entities/cbaseentity#animgraph). |
+| [`AnimOverride`](/api-reference/animation/animoverride) | Replaces the value an [`AnimGraph`](/api-reference/animation/animgraph) reads for one parameter. Get one from [`AnimGraph.Override<T>`](/api-reference/animation/animgraph#override) or its overloads. |
+| [`AnimOverride<T>`](/api-reference/animation/animoverride-t) | An [`AnimOverride`](/api-reference/animation/animoverride) whose value you can change while it runs. |
+| [`AnimParam`](/api-reference/animation/animparam) | A parameter's name and value type, usable on any graph that has it. [`HeroAnimParameters`](/api-reference/animation/heroanimparameters) and [`TrooperAnimParameters`](/api-reference/animation/trooperanimparameters) list the game's; the typed form is [`AnimParam<T>`](/api-reference/animation/animparam-t). |
+| [`AnimParam<T>`](/api-reference/animation/animparam-t) | A parameter's name with its value type, so [`AnimGraph.Get<T>`](/api-reference/animation/animgraph#get) and [`AnimGraph.Override<T>`](/api-reference/animation/animgraph#override) check the type at compile time. |
+| [`AnimParameter`](/api-reference/animation/animparameter) | One named input of an [`AnimGraph`](/api-reference/animation/animgraph). Get them from [`AnimGraph.Parameters`](/api-reference/animation/animgraph#parameters) or [`AnimGraph.Find`](/api-reference/animation/animgraph#find). |
+| [`AnimParameterType`](/api-reference/animation/animparametertype) | What kind of value an [`AnimParameter`](/api-reference/animation/animparameter) holds. |
+| [`HeroAnimParameters`](/api-reference/animation/heroanimparameters) | Parameters of the animation graph every hero runs, for [`AnimGraph`](/api-reference/animation/animgraph). Example IDs are Infernus'; [`AnimParameter.KnownValues`](/api-reference/animation/animparameter#knownvalues) lists the ones a hero's graph checks for. A game update can rename or drop any of these: [`AnimGraph.Parameters`](/api-reference/animation/animgraph#parameters) lists what the running game has. |
+| [`TrooperAnimParameters`](/api-reference/animation/trooperanimparameters) | Parameters of the lane troopers' animation graph (variation `"default"`), for [`AnimGraph`](/api-reference/animation/animgraph). A game update can rename or drop any of these: [`AnimGraph.Parameters`](/api-reference/animation/animgraph#parameters) lists what the running game has. |
 
 ## Navigation and Bots
 

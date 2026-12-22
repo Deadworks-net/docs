@@ -9,14 +9,14 @@ description: "Carries a client→server net message along with its sender. Passe
 
 # IncomingMessageContext&lt;T>
 
-Carries a client→server net message along with its sender. Passed to handlers registered via `NetMessages.HookIncoming&lt;T&gt;`.
+Carries a client→server net message along with its sender. Passed to handlers registered via [`NetMessages.HookIncoming<T>`](/api-reference/networking/netmessages#hookincoming).
 
 ```csharp
 public class IncomingMessageContext<T> where T : IMessage<T>
 ```
 
 **Namespace:** `DeadworksManaged.Api`  
-**Source:** [NetMessages/IncomingMessageContext.cs#L10](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/IncomingMessageContext.cs#L10)
+**Source:** [NetMessages/IncomingMessageContext.cs#L10](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/IncomingMessageContext.cs#L10)
 
 ## Properties
 
@@ -30,7 +30,7 @@ The protobuf message received from the client.
 public T Message { get; }
 ```
 
-**Source:** [NetMessages/IncomingMessageContext.cs#L13](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/IncomingMessageContext.cs#L13)
+**Source:** [NetMessages/IncomingMessageContext.cs#L13](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/IncomingMessageContext.cs#L13)
 
 ### IncomingMessageContext.SenderSlot {#senderslot}
 
@@ -42,7 +42,7 @@ The player slot index of the client that sent this message.
 public int SenderSlot { get; }
 ```
 
-**Source:** [NetMessages/IncomingMessageContext.cs#L16](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/IncomingMessageContext.cs#L16)
+**Source:** [NetMessages/IncomingMessageContext.cs#L16](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/IncomingMessageContext.cs#L16)
 
 ### IncomingMessageContext.MessageId {#messageid}
 
@@ -54,4 +54,4 @@ The numeric network message ID for `T`.
 public int MessageId { get; }
 ```
 
-**Source:** [NetMessages/IncomingMessageContext.cs#L19](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/IncomingMessageContext.cs#L19)
+**Source:** [NetMessages/IncomingMessageContext.cs#L19](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/IncomingMessageContext.cs#L19)
