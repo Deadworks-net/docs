@@ -16,7 +16,7 @@ public sealed class AnimGraph
 ```
 
 **Namespace:** `DeadworksManaged.Api`  
-**Source:** [Animation/AnimGraph.cs#L34](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L34)
+**Source:** [Animation/AnimGraph.cs#L34](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L34)
 
 ## Notes
 
@@ -49,7 +49,7 @@ The entity this graph poses.
 public CBaseEntity Entity { get; }
 ```
 
-**Source:** [Animation/AnimGraph.cs#L38](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L38)
+**Source:** [Animation/AnimGraph.cs#L38](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L38)
 
 ### AnimGraph.IsValid {#isvalid}
 
@@ -61,7 +61,7 @@ True while the entity exists and still runs an animation graph.
 public bool IsValid { get; }
 ```
 
-**Source:** [Animation/AnimGraph.cs#L41](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L41)
+**Source:** [Animation/AnimGraph.cs#L41](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L41)
 
 ### AnimGraph.Variation {#variation}
 
@@ -73,7 +73,7 @@ The variation of the graph the entity runs, such as `"inferno"` or `"abrams"` fo
 public string Variation { get; }
 ```
 
-**Source:** [Animation/AnimGraph.cs#L44](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L44)
+**Source:** [Animation/AnimGraph.cs#L44](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L44)
 
 ### AnimGraph.Parameters {#parameters}
 
@@ -85,7 +85,7 @@ Every parameter of the graph, in the graph's order.
 public IReadOnlyList<AnimParameter> Parameters { get; }
 ```
 
-**Source:** [Animation/AnimGraph.cs#L47](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L47)
+**Source:** [Animation/AnimGraph.cs#L47](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L47)
 
 ### AnimGraph[] {#this}
 
@@ -102,7 +102,7 @@ public AnimParameter this[AnimParam parameter] { get; }
 
 - `KeyNotFoundException`: The graph has no such parameter.
 
-**Source:** [Animation/AnimGraph.cs#L70](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L70), [Animation/AnimGraph.cs#L74](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L74)
+**Source:** [Animation/AnimGraph.cs#L70](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L70), [Animation/AnimGraph.cs#L74](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L74)
 
 ### AnimGraph.Overrides {#overrides}
 
@@ -114,7 +114,7 @@ Every active override on this entity, from any plugin.
 public IReadOnlyList<AnimOverride> Overrides { get; }
 ```
 
-**Source:** [Animation/AnimGraph.cs#L77](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L77)
+**Source:** [Animation/AnimGraph.cs#L77](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L77)
 
 ## Methods
 
@@ -129,7 +129,7 @@ public AnimParameter? Find(string name)
 public AnimParameter? Find(AnimParam parameter)
 ```
 
-**Source:** [Animation/AnimGraph.cs#L59](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L59), [Animation/AnimGraph.cs#L66](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L66)
+**Source:** [Animation/AnimGraph.cs#L59](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L59), [Animation/AnimGraph.cs#L66](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L66)
 
 ### AnimGraph.Get() {#get}
 
@@ -151,7 +151,7 @@ public T Get<T>(AnimParam<T> parameter, bool ignoreOverrides = false)
 - `KeyNotFoundException`: The graph has no such parameter.
 - `ArgumentException`: The parameter holds another type.
 
-**Source:** [Animation/AnimGraph.cs#L84](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L84)
+**Source:** [Animation/AnimGraph.cs#L84](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L84)
 
 ### AnimGraph.GetFloat() {#getfloat}
 
@@ -173,7 +173,7 @@ public float GetFloat(string name, bool ignoreOverrides = false)
 - `KeyNotFoundException`: The graph has no such parameter.
 - `ArgumentException`: The parameter holds another type.
 
-**Source:** [Animation/AnimGraph.cs#L91](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L91)
+**Source:** [Animation/AnimGraph.cs#L91](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L91)
 
 ### AnimGraph.GetBool() {#getbool}
 
@@ -188,7 +188,7 @@ public bool GetBool(string name, bool ignoreOverrides = false)
 - `name`: A [`AnimParameterType.Bool`](/api-reference/animation/animparametertype#bool) parameter.
 - `ignoreOverrides`: Read the game's own value.
 
-**Source:** [Animation/AnimGraph.cs#L96](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L96)
+**Source:** [Animation/AnimGraph.cs#L96](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L96)
 
 ### AnimGraph.GetId() {#getid}
 
@@ -203,7 +203,7 @@ public string GetId(string name, bool ignoreOverrides = false)
 - `name`: An [`AnimParameterType.Id`](/api-reference/animation/animparametertype#id) parameter. `""` means none.
 - `ignoreOverrides`: Read the game's own value.
 
-**Source:** [Animation/AnimGraph.cs#L101](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L101)
+**Source:** [Animation/AnimGraph.cs#L101](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L101)
 
 ### AnimGraph.GetVector() {#getvector}
 
@@ -218,7 +218,7 @@ public Vector3 GetVector(string name, bool ignoreOverrides = false)
 - `name`: A [`AnimParameterType.Vector`](/api-reference/animation/animparametertype#vector) parameter.
 - `ignoreOverrides`: Read the game's own value.
 
-**Source:** [Animation/AnimGraph.cs#L106](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L106)
+**Source:** [Animation/AnimGraph.cs#L106](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L106)
 
 ### AnimGraph.Override() {#override}
 
@@ -268,7 +268,7 @@ The override. Keep it to change its value or remove it.
 - `KeyNotFoundException`: The graph has no such parameter.
 - `ArgumentException`: The parameter holds another type.
 
-**Source:** [Animation/AnimGraph.cs#L117](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L117), [Animation/AnimGraph.cs#L138](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L138), [Animation/AnimGraph.cs#L152](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L152), [Animation/AnimGraph.cs#L164](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L164), [Animation/AnimGraph.cs#L176](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L176), [Animation/AnimGraph.cs#L188](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L188)
+**Source:** [Animation/AnimGraph.cs#L117](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L117), [Animation/AnimGraph.cs#L138](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L138), [Animation/AnimGraph.cs#L152](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L152), [Animation/AnimGraph.cs#L164](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L164), [Animation/AnimGraph.cs#L176](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L176), [Animation/AnimGraph.cs#L188](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L188)
 
 ### AnimGraph.LookAt() {#lookat}
 
@@ -298,7 +298,7 @@ The override. Remove it to hand the look back to the game.
 - `ArgumentException`: The target no longer exists.
 - `KeyNotFoundException`: The graph has no look target, as on a trooper.
 
-**Source:** [Animation/AnimGraph.cs#L201](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L201), [Animation/AnimGraph.cs#L216](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L216)
+**Source:** [Animation/AnimGraph.cs#L201](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L201), [Animation/AnimGraph.cs#L216](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L216)
 
 ### AnimGraph.ClearOverrides() {#clearoverrides}
 
@@ -310,7 +310,7 @@ Removes the overrides your plugin put on this entity.
 public void ClearOverrides()
 ```
 
-**Source:** [Animation/AnimGraph.cs#L234](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L234)
+**Source:** [Animation/AnimGraph.cs#L234](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L234)
 
 ### AnimGraph.ToString() {#tostring}
 
@@ -322,4 +322,4 @@ Returns the entity and variation, for logs.
 public override string ToString()
 ```
 
-**Source:** [Animation/AnimGraph.cs#L242](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L242)
+**Source:** [Animation/AnimGraph.cs#L242](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimGraph.cs#L242)

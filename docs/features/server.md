@@ -75,6 +75,14 @@ Server.ClientCommand(controller.Slot, "echo Hello from the server!");
 
 `ClientCommand` runs the command in that player's game console.
 
+## Run a server command as a player
+
+```csharp
+Server.ExecuteCommandAsPlayer(controller.Slot, "dw_help");
+```
+
+`ExecuteCommandAsPlayer` runs the command on the server, as if that player sent it. Cheat commands run even when `sv_cheats` is off. Plugin commands still check the player's [permissions](permissions). It returns `false` if there's no such command or the slot is invalid.
+
 ## Kick a player
 
 ```csharp
@@ -106,7 +114,7 @@ if (slot == -1)
     Console.WriteLine("There was no free slot for a bot.");
 ```
 
-`CreateFakeClient` returns the bot's slot, or `-1` when the server has no slot free.
+`CreateFakeClient` returns the bot's slot, or `-1` when the server has no slot free. The bot has no hero. To add one that plays a hero, use [`Bots.Add`](bots#adding-a-bot).
 
 To tell bots from real players, check `IsBot`:
 

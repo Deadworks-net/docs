@@ -67,7 +67,7 @@ bool jump = follower.ShouldJump(pawn.Position);
 | Method | Description |
 |---|---|
 | `Raycast(from, to, out stoppedAt)` | Returns `true` if a straight walk stays on the navmesh. Otherwise `stoppedAt` is where it leaves. |
-| `GetGroundHeight(position)` | Returns the navmesh height below the point. |
+| `GetGroundHeight(position)` | Returns the height of the navmesh nearest the point. Near a bridge or a roof, that can be above the point. |
 | `GetArea(position)` | Returns the [`NavArea`](/api-reference/navigation/navarea) at the point. |
 | `GetRandomPoint(origin, minDistance, maxDistance)` | Returns a random reachable point in that distance range. `maxDistance` is capped at `6000`. About `1` ms per call. |
 

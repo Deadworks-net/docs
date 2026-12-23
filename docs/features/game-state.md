@@ -18,14 +18,18 @@ if (GameRules.GameState == EGameState.GameInProgress)
 }
 ```
 
-The stages, in order:
+The stages are:
 
+- `Init`
 - `WaitingForPlayersToJoin`
 - `HeroSelection`
 - `MatchIntro`
+- `WaitForMapToLoad`
 - `PreGameWait`
 - `GameInProgress`
 - `PostGame`
+- `PostGamePlayOfTheGame`
+- `Abandoned`
 - `End`
 
 ## Run code when the stage changes
@@ -99,6 +103,8 @@ Chat.PrintToChatAll($"The match has been going for {(int)(seconds / 60)} minutes
 
 ## Find out whether the game is paused
 
+Players can pause the game when the `citadel_allow_pause_in_match` convar is `1`.
+
 ```csharp
 if (GameRules.GamePaused)
 {
@@ -109,11 +115,13 @@ if (GameRules.GamePaused)
 ## Find out which game mode is running
 
 ```csharp
-if (GameRules.GameMode == ECitadelGameMode.Sandbox)
+if (GameRules.GameMode == DeadworksManaged.Api.ECitadelGameMode.Sandbox)
 {
     // ...
 }
 ```
+
+Write the full name, as above. `ECitadelGameMode` on its own is a different type, and the code doesn't compile.
 
 ## Start every map with the countdown and ziplines
 

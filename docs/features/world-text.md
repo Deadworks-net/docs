@@ -77,46 +77,62 @@ text.JustifyVertical = VerticalJustify.Center;
 
 ## Turn the text
 
-Text faces one direction. Players can only read it from the front. Turn it with `Teleport`.
+New text lies flat. Turn it with `Teleport`. A roll of `90`, the third number, stands it up.
 
 ```csharp
-text.Teleport(angles: new Vector3(180, 0, 270));
+text.Teleport(angles: new Vector3(0, 270, 90));
 ```
 
-Find the right angles by testing values in game.
+The second number is the direction the text faces. Text at `270` is readable for a player who looks along yaw `0`. Players can only read text from the front.
 
 ## Make the text face whoever is looking
 
-Pass `reorientMode: 1` to make the text turn to face each player's camera.
+Pass `reorientMode: 1` to make the text turn to face each player's camera. It doesn't stand the text up. Set the roll to `90` as well.
 
 ```csharp
 var text = CPointWorldText.Create("Hello World", new Vector3(100, 200, 300),
     reorientMode: 1);
+if (text == null) return;
+
+text.Teleport(angles: new Vector3(0, 0, 90));
 ```
 
 ## Put a name above a player
 
-Create the text above the player's head, then attach it to their hero so it follows them.
+Create the text above the player's head, then attach it to their hero so it follows them. Do this when the player picks a hero. A player who has just joined hasn't picked one yet.
+
+`player_hero_changed` can fire twice for one pick, and the text stays when the player changes hero. Remove the old text before you create a new one.
 
 ```csharp
-public override void OnClientFullConnect(ClientFullConnectEvent args)
+private readonly Dictionary<int, CPointWorldText> _names = new();
+
+[GameEventHandler("player_hero_changed")]
+public HookResult OnPlayerHeroChanged(PlayerHeroChangedEvent args)
 {
-    var controller = args.Controller;
-    var pawn = controller?.GetHeroPawn();
-    if (controller == null || pawn == null) return;
+    var pawn = args.Userid?.As<CCitadelPlayerPawn>();
+    var controller = pawn?.Controller;
+    if (pawn == null || controller == null) return HookResult.Continue;
+
+    if (_names.TryGetValue(controller.Slot, out var old) && old.IsValid)
+        old.Remove();
 
     var text = CPointWorldText.Create(
         controller.PlayerName,
         pawn.Position + new Vector3(0, 0, 96),
         reorientMode: 1);
-    if (text == null) return;
+    if (text == null) return HookResult.Continue;
 
+    text.WorldUnitsPerPx = 0.1f;
     text.JustifyHorizontal = HorizontalJustify.Center;
+    text.Teleport(angles: new Vector3(0, 0, 90));
     text.SetParent(pawn);
+    _names[controller.Slot] = text;
+
+    return HookResult.Continue;
 }
 ```
 
-Attached text is removed with the hero. You don't need to track it.
+Attached text is removed when the player leaves.
 
 ## Hide and show the text
 

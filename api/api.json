@@ -1,5 +1,5 @@
 {
-  "commit": "79d46e00",
+  "commit": "72f4ea17",
   "types": [
     {
       "namespace": "DeadworksManaged.Api",
@@ -3313,7 +3313,7 @@
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
           "line": 154,
           "doc": {
-            "summary": "Check if this entity\u0027s native type matches T\u0027s class name.",
+            "summary": "Check if this entity\u0027s native class is T\u0027s native class or derives from it.",
             "params": {},
             "typeParams": {},
             "exceptions": [],
@@ -3330,7 +3330,7 @@
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
           "line": 159,
           "doc": {
-            "summary": "Cast this entity to T if the native type matches, otherwise null.",
+            "summary": "Cast this entity to T if its native class is T\u0027s or derives from it, otherwise null.",
             "params": {},
             "typeParams": {},
             "exceptions": [],
@@ -11389,7 +11389,7 @@
         {
           "kind": "field",
           "name": "Version",
-          "signature": "public const string Version = \u0022v0.6.8\u0022;",
+          "signature": "public const string Version = \u0022v0.6.9\u0022;",
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Deadworks.cs",
@@ -12405,7 +12405,7 @@
         {
           "kind": "enumValue",
           "name": "Ability_Held",
-          "signature": "Ability_Held = 0x8",
+          "signature": "Ability_Held = 0x9",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12414,7 +12414,7 @@
         {
           "kind": "enumValue",
           "name": "Ability_ZipLine",
-          "signature": "Ability_ZipLine = 0x9",
+          "signature": "Ability_ZipLine = 0xa",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12423,7 +12423,7 @@
         {
           "kind": "enumValue",
           "name": "Ability_Mantle",
-          "signature": "Ability_Mantle = 0xA",
+          "signature": "Ability_Mantle = 0xB",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12432,7 +12432,7 @@
         {
           "kind": "enumValue",
           "name": "Ability_ClimbRope",
-          "signature": "Ability_ClimbRope = 0xB",
+          "signature": "Ability_ClimbRope = 0xC",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12441,7 +12441,7 @@
         {
           "kind": "enumValue",
           "name": "Ability_Jump",
-          "signature": "Ability_Jump = 0xC",
+          "signature": "Ability_Jump = 0xD",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12450,7 +12450,7 @@
         {
           "kind": "enumValue",
           "name": "Ability_Slide",
-          "signature": "Ability_Slide = 0xD",
+          "signature": "Ability_Slide = 0xE",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12459,7 +12459,7 @@
         {
           "kind": "enumValue",
           "name": "Ability_Teleport",
-          "signature": "Ability_Teleport = 0xE",
+          "signature": "Ability_Teleport = 0xF",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12468,7 +12468,7 @@
         {
           "kind": "enumValue",
           "name": "Ability_ZipLineBoost",
-          "signature": "Ability_ZipLineBoost = 0xF",
+          "signature": "Ability_ZipLineBoost = 0x10",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12477,7 +12477,7 @@
         {
           "kind": "enumValue",
           "name": "Cosmetic1",
-          "signature": "Cosmetic1 = 0x10",
+          "signature": "Cosmetic1 = 0x11",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12486,7 +12486,7 @@
         {
           "kind": "enumValue",
           "name": "Innate1",
-          "signature": "Innate1 = 0x11",
+          "signature": "Innate1 = 0x12",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12495,7 +12495,7 @@
         {
           "kind": "enumValue",
           "name": "Innate2",
-          "signature": "Innate2 = 0x12",
+          "signature": "Innate2 = 0x13",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12504,7 +12504,7 @@
         {
           "kind": "enumValue",
           "name": "Innate3",
-          "signature": "Innate3 = 0x13",
+          "signature": "Innate3 = 0x14",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12513,7 +12513,7 @@
         {
           "kind": "enumValue",
           "name": "WeaponSecondary",
-          "signature": "WeaponSecondary = 0x14",
+          "signature": "WeaponSecondary = 0x15",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12522,7 +12522,7 @@
         {
           "kind": "enumValue",
           "name": "WeaponPrimary",
-          "signature": "WeaponPrimary = 0x15",
+          "signature": "WeaponPrimary = 0x16",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12531,7 +12531,7 @@
         {
           "kind": "enumValue",
           "name": "WeaponMelee",
-          "signature": "WeaponMelee = 0x16",
+          "signature": "WeaponMelee = 0x17",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -12540,7 +12540,7 @@
         {
           "kind": "enumValue",
           "name": "None",
-          "signature": "None = 0x17",
+          "signature": "None = 0x18",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/AbilitySlot.cs",
@@ -13264,12 +13264,48 @@
         },
         {
           "kind": "enumValue",
-          "name": "ECurrencySourceCount",
-          "signature": "ECurrencySourceCount = 0x2b",
+          "name": "EItemScroogesLedger",
+          "signature": "EItemScroogesLedger = 0x2b",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/ECurrencySource.cs",
           "line": 49
+        },
+        {
+          "kind": "enumValue",
+          "name": "EItemCharityKettle",
+          "signature": "EItemCharityKettle = 0x2c",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/ECurrencySource.cs",
+          "line": 50
+        },
+        {
+          "kind": "enumValue",
+          "name": "EItemSixGeeseALaying",
+          "signature": "EItemSixGeeseALaying = 0x2d",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/ECurrencySource.cs",
+          "line": 51
+        },
+        {
+          "kind": "enumValue",
+          "name": "EItemNaughtyList",
+          "signature": "EItemNaughtyList = 0x2e",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/ECurrencySource.cs",
+          "line": 52
+        },
+        {
+          "kind": "enumValue",
+          "name": "ECurrencySourceCount",
+          "signature": "ECurrencySourceCount = 0x2f",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/ECurrencySource.cs",
+          "line": 53
         }
       ]
     },
@@ -13866,8 +13902,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "BroadcastEventCount",
-          "signature": "BroadcastEventCount = 0x15",
+          "name": "EscapedByTeleportBroadcast",
+          "signature": "EscapedByTeleportBroadcast = 0x15",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13875,8 +13911,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ModifierGained",
-          "signature": "ModifierGained = 0x15",
+          "name": "BroadcastEventCount",
+          "signature": "BroadcastEventCount = 0x16",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13884,8 +13920,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ModifierLost",
-          "signature": "ModifierLost = 0x16",
+          "name": "ModifierGained",
+          "signature": "ModifierGained = 0x16",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13893,8 +13929,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ScriptedEvent",
-          "signature": "ScriptedEvent = 0x17",
+          "name": "ModifierLost",
+          "signature": "ModifierLost = 0x17",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13902,8 +13938,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PreDamageTaken",
-          "signature": "PreDamageTaken = 0x18",
+          "name": "ScriptedEvent",
+          "signature": "ScriptedEvent = 0x18",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13911,8 +13947,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "DamageTaken",
-          "signature": "DamageTaken = 0x19",
+          "name": "PreDamageTaken",
+          "signature": "PreDamageTaken = 0x19",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13920,8 +13956,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "Killed",
-          "signature": "Killed = 0x1a",
+          "name": "DamageTaken",
+          "signature": "DamageTaken = 0x1a",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13929,8 +13965,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "HealthTaken",
-          "signature": "HealthTaken = 0x1b",
+          "name": "Killed",
+          "signature": "Killed = 0x1b",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13938,8 +13974,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ParentActivated",
-          "signature": "ParentActivated = 0x1c",
+          "name": "HealthTaken",
+          "signature": "HealthTaken = 0x1c",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13947,8 +13983,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ModelChanged",
-          "signature": "ModelChanged = 0x1d",
+          "name": "ParentActivated",
+          "signature": "ParentActivated = 0x1d",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13956,8 +13992,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "StartTouch",
-          "signature": "StartTouch = 0x1e",
+          "name": "ModelChanged",
+          "signature": "ModelChanged = 0x1e",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13965,8 +14001,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PropBroke",
-          "signature": "PropBroke = 0x1f",
+          "name": "StartTouch",
+          "signature": "StartTouch = 0x1f",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13974,8 +14010,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "FullBodyRagdollCreated",
-          "signature": "FullBodyRagdollCreated = 0x20",
+          "name": "PropBroke",
+          "signature": "PropBroke = 0x20",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13983,8 +14019,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "FullBodyRagdollRemoved",
-          "signature": "FullBodyRagdollRemoved = 0x21",
+          "name": "FullBodyRagdollCreated",
+          "signature": "FullBodyRagdollCreated = 0x21",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -13992,8 +14028,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "CasterSpawnedEntity",
-          "signature": "CasterSpawnedEntity = 0x22",
+          "name": "FullBodyRagdollRemoved",
+          "signature": "FullBodyRagdollRemoved = 0x22",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14001,8 +14037,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "OnBecomeGroundFor",
-          "signature": "OnBecomeGroundFor = 0x23",
+          "name": "CasterSpawnedEntity",
+          "signature": "CasterSpawnedEntity = 0x23",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14010,8 +14046,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilityCastStarted",
-          "signature": "AbilityCastStarted = 0x24",
+          "name": "OnBecomeGroundFor",
+          "signature": "OnBecomeGroundFor = 0x24",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14019,8 +14055,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilityPreExecuted",
-          "signature": "AbilityPreExecuted = 0x25",
+          "name": "AbilityCastStarted",
+          "signature": "AbilityCastStarted = 0x25",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14028,8 +14064,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilityExecuted",
-          "signature": "AbilityExecuted = 0x26",
+          "name": "AbilityPreExecuted",
+          "signature": "AbilityPreExecuted = 0x26",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14037,8 +14073,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilitySelected",
-          "signature": "AbilitySelected = 0x27",
+          "name": "AbilityExecuted",
+          "signature": "AbilityExecuted = 0x27",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14046,8 +14082,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilityAdded",
-          "signature": "AbilityAdded = 0x28",
+          "name": "AbilitySelected",
+          "signature": "AbilitySelected = 0x28",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14055,8 +14091,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ItemRemoved",
-          "signature": "ItemRemoved = 0x29",
+          "name": "AbilityAdded",
+          "signature": "AbilityAdded = 0x29",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14064,8 +14100,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ItemPreCast",
-          "signature": "ItemPreCast = 0x2a",
+          "name": "ItemRemoved",
+          "signature": "ItemRemoved = 0x2a",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14073,8 +14109,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "GunFired",
-          "signature": "GunFired = 0x2b",
+          "name": "ItemPreCast",
+          "signature": "ItemPreCast = 0x2b",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14082,8 +14118,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "BulletCreated",
-          "signature": "BulletCreated = 0x2c",
+          "name": "GunFired",
+          "signature": "GunFired = 0x2c",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14091,8 +14127,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "BulletHit",
-          "signature": "BulletHit = 0x2d",
+          "name": "BulletCreated",
+          "signature": "BulletCreated = 0x2d",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14100,8 +14136,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilityAsBulletHit",
-          "signature": "AbilityAsBulletHit = 0x2e",
+          "name": "BulletHit",
+          "signature": "BulletHit = 0x2e",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14109,8 +14145,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ProjectileHit",
-          "signature": "ProjectileHit = 0x2f",
+          "name": "AbilityAsBulletHit",
+          "signature": "AbilityAsBulletHit = 0x2f",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14118,8 +14154,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "FiredLastShotInClip",
-          "signature": "FiredLastShotInClip = 0x30",
+          "name": "ProjectileHit",
+          "signature": "ProjectileHit = 0x30",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14127,8 +14163,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "CancelModifiersUnassociatedWithCasterAbilities",
-          "signature": "CancelModifiersUnassociatedWithCasterAbilities = 0x31",
+          "name": "FiredLastShotInClip",
+          "signature": "FiredLastShotInClip = 0x31",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14136,8 +14172,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "OnPreAbilityChannelStarted",
-          "signature": "OnPreAbilityChannelStarted = 0x32",
+          "name": "CancelModifiersUnassociatedWithCasterAbilities",
+          "signature": "CancelModifiersUnassociatedWithCasterAbilities = 0x32",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14145,8 +14181,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "OnAbilityChannelFinished",
-          "signature": "OnAbilityChannelFinished = 0x33",
+          "name": "OnPreAbilityChannelStarted",
+          "signature": "OnPreAbilityChannelStarted = 0x33",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14154,8 +14190,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PlayerKilled",
-          "signature": "PlayerKilled = 0x34",
+          "name": "OnAbilityChannelFinished",
+          "signature": "OnAbilityChannelFinished = 0x34",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14163,8 +14199,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "NpcKilled",
-          "signature": "NpcKilled = 0x35",
+          "name": "PlayerKilled",
+          "signature": "PlayerKilled = 0x35",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14172,8 +14208,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "LandedOnGround",
-          "signature": "LandedOnGround = 0x36",
+          "name": "NpcKilled",
+          "signature": "NpcKilled = 0x36",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14181,8 +14217,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AttachedToZipline",
-          "signature": "AttachedToZipline = 0x37",
+          "name": "LandedOnGround",
+          "signature": "LandedOnGround = 0x37",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14190,8 +14226,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "FiredFirstShotInBurst",
-          "signature": "FiredFirstShotInBurst = 0x38",
+          "name": "AttachedToZipline",
+          "signature": "AttachedToZipline = 0x38",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14199,8 +14235,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "FiredLastShotInBurst",
-          "signature": "FiredLastShotInBurst = 0x39",
+          "name": "FiredFirstShotInBurst",
+          "signature": "FiredFirstShotInBurst = 0x39",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14208,8 +14244,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "BulletRemoved",
-          "signature": "BulletRemoved = 0x3a",
+          "name": "FiredLastShotInBurst",
+          "signature": "FiredLastShotInBurst = 0x3a",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14217,8 +14253,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AttackReflected",
-          "signature": "AttackReflected = 0x3b",
+          "name": "BulletRemoved",
+          "signature": "BulletRemoved = 0x3b",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14226,8 +14262,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PlayerGroundDashStarted",
-          "signature": "PlayerGroundDashStarted = 0x3c",
+          "name": "AttackReflected",
+          "signature": "AttackReflected = 0x3c",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14235,8 +14271,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PlayerGroundDashFinished",
-          "signature": "PlayerGroundDashFinished = 0x3d",
+          "name": "PlayerGroundDashStarted",
+          "signature": "PlayerGroundDashStarted = 0x3d",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14244,8 +14280,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PlayerReloadStarted",
-          "signature": "PlayerReloadStarted = 0x3e",
+          "name": "PlayerGroundDashFinished",
+          "signature": "PlayerGroundDashFinished = 0x3e",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14253,8 +14289,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PlayerReloadFinished",
-          "signature": "PlayerReloadFinished = 0x3f",
+          "name": "PlayerReloadStarted",
+          "signature": "PlayerReloadStarted = 0x3f",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14262,8 +14298,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PlayerSlideStarted",
-          "signature": "PlayerSlideStarted = 0x40",
+          "name": "PlayerReloadFinished",
+          "signature": "PlayerReloadFinished = 0x40",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14271,8 +14307,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "UnitHealed",
-          "signature": "UnitHealed = 0x41",
+          "name": "PlayerSlideStarted",
+          "signature": "PlayerSlideStarted = 0x41",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14280,8 +14316,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PreOwnerTakeAdjustedDamage",
-          "signature": "PreOwnerTakeAdjustedDamage = 0x42",
+          "name": "UnitHealed",
+          "signature": "UnitHealed = 0x42",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14289,8 +14325,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "UnitShieldRemoved",
-          "signature": "UnitShieldRemoved = 0x43",
+          "name": "PreOwnerTakeAdjustedDamage",
+          "signature": "PreOwnerTakeAdjustedDamage = 0x43",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14298,8 +14334,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "UnitShieldAbsorbedDamage",
-          "signature": "UnitShieldAbsorbedDamage = 0x44",
+          "name": "UnitShieldRemoved",
+          "signature": "UnitShieldRemoved = 0x44",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14307,8 +14343,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AddAbilityBonus",
-          "signature": "AddAbilityBonus = 0x45",
+          "name": "UnitShieldAbsorbedDamage",
+          "signature": "UnitShieldAbsorbedDamage = 0x45",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14316,8 +14352,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilityInterrupted",
-          "signature": "AbilityInterrupted = 0x46",
+          "name": "AddAbilityBonus",
+          "signature": "AddAbilityBonus = 0x46",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14325,8 +14361,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PlayerEnteredFountain",
-          "signature": "PlayerEnteredFountain = 0x47",
+          "name": "AbilityInterrupted",
+          "signature": "AbilityInterrupted = 0x47",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14334,8 +14370,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "BouncePadActivated",
-          "signature": "BouncePadActivated = 0x48",
+          "name": "PlayerEnteredFountain",
+          "signature": "PlayerEnteredFountain = 0x48",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14343,8 +14379,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PlayerRespawned",
-          "signature": "PlayerRespawned = 0x49",
+          "name": "BouncePadActivated",
+          "signature": "BouncePadActivated = 0x49",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14352,8 +14388,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "DashJumpExecuted",
-          "signature": "DashJumpExecuted = 0x4a",
+          "name": "PlayerRespawned",
+          "signature": "PlayerRespawned = 0x4a",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14361,8 +14397,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AirJumpExecuted",
-          "signature": "AirJumpExecuted = 0x4b",
+          "name": "DashJumpExecuted",
+          "signature": "DashJumpExecuted = 0x4b",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14370,8 +14406,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "WallJumpExecuted",
-          "signature": "WallJumpExecuted = 0x4c",
+          "name": "AirJumpExecuted",
+          "signature": "AirJumpExecuted = 0x4c",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14379,8 +14415,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AirDashExecuted",
-          "signature": "AirDashExecuted = 0x4d",
+          "name": "WallJumpExecuted",
+          "signature": "WallJumpExecuted = 0x4d",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14388,8 +14424,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "Catapulted",
-          "signature": "Catapulted = 0x4e",
+          "name": "AirDashExecuted",
+          "signature": "AirDashExecuted = 0x4e",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14397,8 +14433,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "CheckForParry",
-          "signature": "CheckForParry = 0x4f",
+          "name": "Catapulted",
+          "signature": "Catapulted = 0x4f",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14406,8 +14442,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ParrySuccess",
-          "signature": "ParrySuccess = 0x50",
+          "name": "CheckForParry",
+          "signature": "CheckForParry = 0x50",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14415,8 +14451,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "HeroLevelChanged",
-          "signature": "HeroLevelChanged = 0x51",
+          "name": "ParrySuccess",
+          "signature": "ParrySuccess = 0x51",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14424,8 +14460,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "OverrideShotParams",
-          "signature": "OverrideShotParams = 0x52",
+          "name": "HeroLevelChanged",
+          "signature": "HeroLevelChanged = 0x52",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14433,8 +14469,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilityTriggerActivated",
-          "signature": "AbilityTriggerActivated = 0x53",
+          "name": "OverrideShotParams",
+          "signature": "OverrideShotParams = 0x53",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14442,8 +14478,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ViscousCubeDestroyed",
-          "signature": "ViscousCubeDestroyed = 0x54",
+          "name": "AbilityTriggerActivated",
+          "signature": "AbilityTriggerActivated = 0x54",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14451,8 +14487,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilityDashcastHit",
-          "signature": "AbilityDashcastHit = 0x55",
+          "name": "ViscousCubeDestroyed",
+          "signature": "ViscousCubeDestroyed = 0x55",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14460,8 +14496,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "AbilityDashcastMiss",
-          "signature": "AbilityDashcastMiss = 0x56",
+          "name": "AbilityDashcastHit",
+          "signature": "AbilityDashcastHit = 0x56",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14469,8 +14505,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PreBulletFired",
-          "signature": "PreBulletFired = 0x57",
+          "name": "AbilityDashcastMiss",
+          "signature": "AbilityDashcastMiss = 0x57",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14478,8 +14514,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "BulletEvaded",
-          "signature": "BulletEvaded = 0x58",
+          "name": "PreBulletFired",
+          "signature": "PreBulletFired = 0x58",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14487,8 +14523,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "MeleeAttack",
-          "signature": "MeleeAttack = 0x59",
+          "name": "BulletEvaded",
+          "signature": "BulletEvaded = 0x59",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14496,8 +14532,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "MeleeAttackStarted",
-          "signature": "MeleeAttackStarted = 0x5a",
+          "name": "MeleeAttack",
+          "signature": "MeleeAttack = 0x5a",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14505,8 +14541,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PlayerMoveCollide",
-          "signature": "PlayerMoveCollide = 0x5b",
+          "name": "MeleeAttackStarted",
+          "signature": "MeleeAttackStarted = 0x5b",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14514,8 +14550,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "OrbClaimed",
-          "signature": "OrbClaimed = 0x5c",
+          "name": "PlayerMoveCollide",
+          "signature": "PlayerMoveCollide = 0x5c",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14523,8 +14559,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ModifierRefreshed",
-          "signature": "ModifierRefreshed = 0x5d",
+          "name": "OrbClaimed",
+          "signature": "OrbClaimed = 0x5d",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14532,8 +14568,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ModifierShouldCreate",
-          "signature": "ModifierShouldCreate = 0x5e",
+          "name": "ModifierRefreshed",
+          "signature": "ModifierRefreshed = 0x5e",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14541,8 +14577,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ModifierCreated",
-          "signature": "ModifierCreated = 0x5f",
+          "name": "ModifierShouldCreate",
+          "signature": "ModifierShouldCreate = 0x5f",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14550,8 +14586,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ModifierCreationPrevented",
-          "signature": "ModifierCreationPrevented = 0x60",
+          "name": "ModifierCreated",
+          "signature": "ModifierCreated = 0x60",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14559,8 +14595,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "CancelRopeClimb",
-          "signature": "CancelRopeClimb = 0x61",
+          "name": "ModifierCreationPrevented",
+          "signature": "ModifierCreationPrevented = 0x61",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14568,8 +14604,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "Portalled",
-          "signature": "Portalled = 0x62",
+          "name": "CancelRopeClimb",
+          "signature": "CancelRopeClimb = 0x62",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14577,8 +14613,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "Teleported",
-          "signature": "Teleported = 0x63",
+          "name": "Portalled",
+          "signature": "Portalled = 0x63",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14586,8 +14622,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "BarrierAdded",
-          "signature": "BarrierAdded = 0x64",
+          "name": "Teleported",
+          "signature": "Teleported = 0x64",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14595,8 +14631,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "ReplicatedHeal",
-          "signature": "ReplicatedHeal = 0x65",
+          "name": "BarrierAdded",
+          "signature": "BarrierAdded = 0x65",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14604,8 +14640,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "StaminaUsed",
-          "signature": "StaminaUsed = 0x66",
+          "name": "ReplicatedHeal",
+          "signature": "ReplicatedHeal = 0x66",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14613,8 +14649,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "TeleportedIntoPlayspace",
-          "signature": "TeleportedIntoPlayspace = 0x67",
+          "name": "StaminaUsed",
+          "signature": "StaminaUsed = 0x67",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14622,8 +14658,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "BreakablePropBroken",
-          "signature": "BreakablePropBroken = 0x68",
+          "name": "TeleportedIntoPlayspace",
+          "signature": "TeleportedIntoPlayspace = 0x68",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14631,8 +14667,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "Stunned",
-          "signature": "Stunned = 0x69",
+          "name": "BreakablePropBroken",
+          "signature": "BreakablePropBroken = 0x69",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14640,8 +14676,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "PreUnitHealed",
-          "signature": "PreUnitHealed = 0x6a",
+          "name": "BreakablePropDroppedPickup",
+          "signature": "BreakablePropDroppedPickup = 0x6a",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14649,8 +14685,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "RatkingArmorAdjustment",
-          "signature": "RatkingArmorAdjustment = 0x6b",
+          "name": "Stunned",
+          "signature": "Stunned = 0x6b",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14658,8 +14694,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "OwnerDeferAdjustedDamage",
-          "signature": "OwnerDeferAdjustedDamage = 0x6c",
+          "name": "PreUnitHealed",
+          "signature": "PreUnitHealed = 0x6c",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14667,8 +14703,8 @@
         },
         {
           "kind": "enumValue",
-          "name": "OverrideCurrencyChange",
-          "signature": "OverrideCurrencyChange = 0x6d",
+          "name": "RatkingArmorAdjustment",
+          "signature": "RatkingArmorAdjustment = 0x6d",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
@@ -14676,12 +14712,39 @@
         },
         {
           "kind": "enumValue",
-          "name": "Count",
-          "signature": "Count = 0x6e",
+          "name": "OwnerDeferAdjustedDamage",
+          "signature": "OwnerDeferAdjustedDamage = 0x6e",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
           "line": 116
+        },
+        {
+          "kind": "enumValue",
+          "name": "OverrideCurrencyChange",
+          "signature": "OverrideCurrencyChange = 0x6f",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
+          "line": 117
+        },
+        {
+          "kind": "enumValue",
+          "name": "OverrideItemPurchase",
+          "signature": "OverrideItemPurchase = 0x70",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
+          "line": 118
+        },
+        {
+          "kind": "enumValue",
+          "name": "Count",
+          "signature": "Count = 0x71",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
+          "line": 119
         },
         {
           "kind": "enumValue",
@@ -14690,7 +14753,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/EModifierEvent.cs",
-          "line": 117
+          "line": 120
         }
       ]
     },
@@ -17973,12 +18036,48 @@
         },
         {
           "kind": "enumValue",
-          "name": "Count",
-          "signature": "Count = 0x168",
+          "name": "ItemPurchasesOverridden",
+          "signature": "ItemPurchasesOverridden = 0x168",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/ModifierState.cs",
           "line": 367
+        },
+        {
+          "kind": "enumValue",
+          "name": "EscapableByTeleport",
+          "signature": "EscapableByTeleport = 0x169",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/ModifierState.cs",
+          "line": 368
+        },
+        {
+          "kind": "enumValue",
+          "name": "Cold",
+          "signature": "Cold = 0x16a",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/ModifierState.cs",
+          "line": 369
+        },
+        {
+          "kind": "enumValue",
+          "name": "PackedInSnow",
+          "signature": "PackedInSnow = 0x16b",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/ModifierState.cs",
+          "line": 370
+        },
+        {
+          "kind": "enumValue",
+          "name": "Count",
+          "signature": "Count = 0x16c",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Enums/ModifierState.cs",
+          "line": 371
         },
         {
           "kind": "enumValue",
@@ -17987,7 +18086,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Enums/ModifierState.cs",
-          "line": 368
+          "line": 372
         }
       ]
     },
@@ -18052,7 +18151,7 @@
           "file": "managed/DeadworksManaged.Api/Entities/Entities.cs",
           "line": 23,
           "doc": {
-            "summary": "All entities whose native DLL class matches \u0060T\u0060.",
+            "summary": "All entities whose native DLL class is \u0060T\u0060\u0027s or derives from it.",
             "params": {},
             "typeParams": {},
             "exceptions": [],

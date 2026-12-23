@@ -22,7 +22,14 @@ public override void OnStartupServer()
 }
 ```
 
-Use `SetInt` or `SetFloat`, depending on the setting.
+Use `SetInt`, `SetFloat`, `SetBool` or `SetString`, depending on the setting.
+
+`SetString` accepts text for any setting, such as a value a player typed. It returns `false` if the text isn't a valid value:
+
+```csharp
+if (ConVar.Find("citadel_player_starting_gold")?.SetString(value) != true)
+    throw new CommandException($"{value} isn't a valid value.");
+```
 
 The [ConVar database](https://deadworks.net/db/convars) lists every ConVar in the game.
 
@@ -35,7 +42,7 @@ if (convar == null) return;
 int gold = convar.GetInt();
 ```
 
-Use `GetInt`, `GetFloat` or `GetString`, depending on the setting. `Find` returns `null` when there is no ConVar with that name.
+Use `GetInt`, `GetFloat`, `GetBool` or `GetString`, depending on the setting. `Find` returns `null` when there is no ConVar with that name.
 
 ## Add your own ConVar
 

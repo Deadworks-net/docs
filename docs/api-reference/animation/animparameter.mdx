@@ -16,7 +16,7 @@ public sealed class AnimParameter
 ```
 
 **Namespace:** `DeadworksManaged.Api`  
-**Source:** [Animation/AnimParameter.cs#L8](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L8)
+**Source:** [Animation/AnimParameter.cs#L8](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L8)
 
 ## Properties
 
@@ -30,7 +30,7 @@ The graph it belongs to.
 public AnimGraph Graph { get; }
 ```
 
-**Source:** [Animation/AnimParameter.cs#L16](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L16)
+**Source:** [Animation/AnimParameter.cs#L16](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L16)
 
 ### AnimParameter.Name {#name}
 
@@ -42,7 +42,7 @@ Its name, such as `"crouch_fraction"`.
 public string Name { get; }
 ```
 
-**Source:** [Animation/AnimParameter.cs#L19](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L19)
+**Source:** [Animation/AnimParameter.cs#L19](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L19)
 
 ### AnimParameter.Type {#type}
 
@@ -54,7 +54,7 @@ The kind of value it holds.
 public AnimParameterType Type { get; }
 ```
 
-**Source:** [Animation/AnimParameter.cs#L22](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L22)
+**Source:** [Animation/AnimParameter.cs#L22](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L22)
 
 ### AnimParameter.Value {#value}
 
@@ -66,7 +66,7 @@ The value the graph reads: the winning override's if one applies, else the game'
 public object? Value { get; }
 ```
 
-**Source:** [Animation/AnimParameter.cs#L28](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L28)
+**Source:** [Animation/AnimParameter.cs#L28](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L28)
 
 ### AnimParameter.GameValue {#gamevalue}
 
@@ -78,7 +78,7 @@ The value the game set, ignoring overrides. Same types as `Value`.
 public object? GameValue { get; }
 ```
 
-**Source:** [Animation/AnimParameter.cs#L31](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L31)
+**Source:** [Animation/AnimParameter.cs#L31](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L31)
 
 ### AnimParameter.KnownValues {#knownvalues}
 
@@ -90,7 +90,7 @@ For an [`AnimParameterType.Id`](/api-reference/animation/animparametertype#id) p
 public IReadOnlyList<string> KnownValues { get; }
 ```
 
-**Source:** [Animation/AnimParameter.cs#L37](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L37)
+**Source:** [Animation/AnimParameter.cs#L37](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L37)
 
 ### AnimParameter.ActiveOverride {#activeoverride}
 
@@ -102,7 +102,7 @@ The override that wins for this parameter, or null if the game's value applies.
 public AnimOverride? ActiveOverride { get; }
 ```
 
-**Source:** [Animation/AnimParameter.cs#L47](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L47)
+**Source:** [Animation/AnimParameter.cs#L47](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L47)
 
 ## Methods
 
@@ -117,7 +117,7 @@ public AnimOverride<string> Override(string value, int priority = 0, Duration? d
 public AnimOverride<Vector3> Override(Vector3 value, int priority = 0, Duration? duration = null)
 ```
 
-**Source:** [Animation/AnimParameter.cs#L51](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L51), [Animation/AnimParameter.cs#L56](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L56), [Animation/AnimParameter.cs#L61](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L61), [Animation/AnimParameter.cs#L66](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L66)
+**Source:** [Animation/AnimParameter.cs#L51](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L51), [Animation/AnimParameter.cs#L56](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L56), [Animation/AnimParameter.cs#L61](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L61), [Animation/AnimParameter.cs#L66](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L66)
 
 ### AnimParameter.ToString() {#tostring}
 
@@ -129,4 +129,4 @@ Returns the name, type and value, for logs.
 public override string ToString()
 ```
 
-**Source:** [Animation/AnimParameter.cs#L70](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L70)
+**Source:** [Animation/AnimParameter.cs#L70](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimParameter.cs#L70)
