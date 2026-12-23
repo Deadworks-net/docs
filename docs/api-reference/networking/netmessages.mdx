@@ -16,7 +16,7 @@ public static class NetMessages
 ```
 
 **Namespace:** `DeadworksManaged.Api`  
-**Source:** [NetMessages/NetMessages.cs#L9](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L9)
+**Source:** [NetMessages/NetMessages.cs#L9](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L9)
 
 ## Methods
 
@@ -40,7 +40,7 @@ public static void Send<T>(T message, RecipientFilter recipients, bool reliable 
 
 - `InvalidOperationException`: Thrown if `T` has no registered message ID.
 
-**Source:** [NetMessages/NetMessages.cs#L31](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L31)
+**Source:** [NetMessages/NetMessages.cs#L31](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L31)
 
 ### NetMessages.HookOutgoing() {#hookoutgoing}
 
@@ -57,13 +57,13 @@ public static IHandle HookOutgoing<T>(Func<OutgoingMessageContext<T>, HookResult
 - `handler`: Called with the message context; return [`HookResult.Handled`](/api-reference/enums/hookresult#handled) to suppress the message.
 
 **Returns**
-A handle that keeps the hook alive. Dispose or call `UnhookOutgoing&lt;T&gt;` to remove it.
+A handle that keeps the hook alive. Dispose or call `UnhookOutgoing<T>` to remove it.
 
 **Throws**
 
 - `InvalidOperationException`: Thrown if `T` has no registered message ID.
 
-**Source:** [NetMessages/NetMessages.cs#L48](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L48)
+**Source:** [NetMessages/NetMessages.cs#L48](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L48)
 
 ### NetMessages.HookIncoming() {#hookincoming}
 
@@ -80,13 +80,13 @@ public static IHandle HookIncoming<T>(Func<IncomingMessageContext<T>, HookResult
 - `handler`: Called with the message context; return [`HookResult.Handled`](/api-reference/enums/hookresult#handled) to suppress processing.
 
 **Returns**
-A handle that keeps the hook alive. Dispose or call `UnhookIncoming&lt;T&gt;` to remove it.
+A handle that keeps the hook alive. Dispose or call `UnhookIncoming<T>` to remove it.
 
 **Throws**
 
 - `InvalidOperationException`: Thrown if `T` has no registered message ID.
 
-**Source:** [NetMessages/NetMessages.cs#L65](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L65)
+**Source:** [NetMessages/NetMessages.cs#L65](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L65)
 
 ### NetMessages.UnhookOutgoing() {#unhookoutgoing}
 
@@ -100,9 +100,9 @@ public static void UnhookOutgoing<T>(Func<OutgoingMessageContext<T>, HookResult>
 
 **Parameters**
 
-- `handler`: The exact delegate instance that was passed to `HookOutgoing&lt;T&gt;`.
+- `handler`: The exact delegate instance that was passed to `HookOutgoing<T>`.
 
-**Source:** [NetMessages/NetMessages.cs#L78](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L78)
+**Source:** [NetMessages/NetMessages.cs#L78](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L78)
 
 ### NetMessages.UnhookIncoming() {#unhookincoming}
 
@@ -116,6 +116,6 @@ public static void UnhookIncoming<T>(Func<IncomingMessageContext<T>, HookResult>
 
 **Parameters**
 
-- `handler`: The exact delegate instance that was passed to `HookIncoming&lt;T&gt;`.
+- `handler`: The exact delegate instance that was passed to `HookIncoming<T>`.
 
-**Source:** [NetMessages/NetMessages.cs#L89](https://github.com/Deadworks-net/deadworks/blob/65fee60e/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L89)
+**Source:** [NetMessages/NetMessages.cs#L89](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/NetMessages/NetMessages.cs#L89)

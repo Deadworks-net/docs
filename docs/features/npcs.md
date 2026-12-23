@@ -92,4 +92,5 @@ Minions also attack neutral creeps. They are removed with the hero's pawn, but s
 - [NPC demo plugin](https://github.com/Deadworks-net/deadworks/tree/main/examples/plugins/NpcDemoPlugin) – chat commands that try the NPC, navigation and bot API.
 - [Navigation](navigation)
 - [Bots](bots)
+- [Animation](animation)
 - [`CAI_BaseNPC`](/api-reference/entities/cai_basenpc), [`CAI_CitadelNPC`](/api-reference/entities/cai_citadelnpc), [`NpcSelectScheduleEvent`](/api-reference/events/npcselectscheduleevent)

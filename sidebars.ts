@@ -77,6 +77,7 @@ const sidebars: SidebarsConfig = {
         'features/npcs',
         'features/navigation',
         'features/bots',
+        'features/animation',
         'features/entity-io',
         'features/networking',
         'features/ui',

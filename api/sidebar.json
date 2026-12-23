@@ -232,6 +232,22 @@
   },
   {
     "type": "category",
+    "label": "Animation",
+    "collapsed": true,
+    "items": [
+      "api-reference/animation/animgraph",
+      "api-reference/animation/animoverride",
+      "api-reference/animation/animoverride-t",
+      "api-reference/animation/animparam",
+      "api-reference/animation/animparam-t",
+      "api-reference/animation/animparameter",
+      "api-reference/animation/animparametertype",
+      "api-reference/animation/heroanimparameters",
+      "api-reference/animation/trooperanimparameters"
+    ]
+  },
+  {
+    "type": "category",
     "label": "Navigation and Bots",
     "collapsed": true,
     "items": [

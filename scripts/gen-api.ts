@@ -93,6 +93,7 @@ const CATEGORIES: {label: string; slug: string; folders?: string[]; types?: stri
   {label: 'Sound', slug: 'sound', folders: ['Sounds']},
   {label: 'UI', slug: 'ui', folders: ['UI']},
   {label: 'Tracing', slug: 'tracing', folders: ['Trace', 'Math']},
+  {label: 'Animation', slug: 'animation', folders: ['Animation']},
   {label: 'Navigation and Bots', slug: 'navigation', types: ['Nav', 'NavPath', 'NavPathFollower', 'NavWaypoint', 'NavTraverse', 'NavArea', 'NavAreaAttributes', 'NavAreaFlags', 'Bots', 'BotDifficulty']},
   {label: 'Zones and Helpers', slug: 'utils', folders: ['Utils']},
   {label: 'Permissions', slug: 'permissions', folders: ['Permissions']},
@@ -119,11 +120,27 @@ for (const t of api.types) {
 }
 
 const types = api.types.filter(t => !HIDDEN.has(t.name));
+
+// A generic type that shares its name with a plain one, such as AnimParam<T> beside AnimParam,
+// gets its own page, named with its type parameters. Other generic types go by their bare name.
+const plainNames = new Set(types.filter(t => !t.name.includes('<')).map(t => t.name));
+function pageName(t: Type): string {
+  return t.name.includes('<') && plainNames.has(baseName(t.name)) ? t.name : baseName(t.name);
+}
+// AnimParam<T> -> AnimParam-T, for file names and slugs.
+function fileName(t: Type): string {
+  return pageName(t).replace(/<(.*)>$/, (_, p: string) => '-' + p.split(',').map(s => s.trim()).join('-'));
+}
+
 const byName = new Map<string, Type>();
-for (const t of types) byName.set(baseName(t.name), t);
+for (const t of types) byName.set(pageName(t), t);
 
 function baseName(name: string): string {
   return name.replace(/<.*>$/, '');
+}
+
+function lookup(name: string): Type | undefined {
+  return byName.get(name) ?? byName.get(name.replace(/<.*?>/g, ''));
 }
 
 function category(t: Type) {
@@ -135,7 +152,7 @@ function category(t: Type) {
 }
 
 function slug(t: Type): string {
-  return baseName(t.name).replace(/\./g, '-').toLowerCase();
+  return fileName(t).replace(/\./g, '-').toLowerCase();
 }
 
 function anchor(name: string): string {
@@ -148,13 +165,13 @@ function pageUrl(t: Type): string {
 
 // Resolves "Type" or "Type.Member" to a link, or returns null.
 function resolve(ref: string): string | null {
-  const clean = ref.replace(/<.*?>/g, '');
-  const whole = byName.get(clean);
+  const whole = lookup(ref);
   if (whole) return pageUrl(whole);
-  const dot = clean.lastIndexOf('.');
+  // The last dot outside a type argument list: AnimOverride<T>.Value splits after the >.
+  const dot = ref.replace(/<.*?>/g, m => '_'.repeat(m.length)).lastIndexOf('.');
   if (dot > 0) {
-    const owner = byName.get(clean.slice(0, dot));
-    const member = clean.slice(dot + 1);
+    const owner = lookup(ref.slice(0, dot));
+    const member = ref.slice(dot + 1).replace(/<.*?>/g, '');
     if (owner && owner.members.some(m => m.name === member))
       return `${pageUrl(owner)}#${anchor(member)}`;
   }
@@ -174,18 +191,20 @@ function md(text: string | undefined): string {
   return parts
     .map((p, i) => {
       if (i % 2 === 1) return p;
+      // Set the references aside first, so a generic one (AnimParam<T>) is resolved unescaped.
+      const refs: string[] = [];
       return p
+        .replace(/\{@cref ([^}]+)\}/g, (_, r) => '\u0000' + (refs.push(r) - 1) + '\u0001')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/\{@cref ([^}]+)\}/g, (_, r) => '\u0000' + r + '\u0001')
         .replace(/[{}]/g, c => '\\' + c)
-        .replace(/\u0000([^\u0001]+)\u0001/g, (_, r) => crefLink(r));
+        .replace(/\u0000(\d+)\u0001/g, (_, n) => crefLink(refs[Number(n)]));
     })
     .join('');
 }
 
 function readNotes(t: Type): Notes {
-  const file = path.join(NOTES, `${baseName(t.name)}.md`);
+  const file = path.join(NOTES, `${fileName(t)}.md`);
   const notes: Notes = {intro: '', sections: {}};
   if (!fs.existsSync(file)) return notes;
   const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
@@ -223,7 +242,7 @@ const KIND_ORDER: [string, string][] = [
 ];
 
 function displayName(t: Type, m: Member): string {
-  const owner = baseName(t.name);
+  const owner = pageName(t);
   switch (m.kind) {
     case 'constructor': return `new ${owner}()`;
     case 'method': return `${owner}.${m.name}()`;
@@ -241,7 +260,7 @@ function renderMember(t: Type, group: Member[], notes: Record<string, string> | 
   const m = group[0];
   const docs = group.map(g => g.doc).filter(Boolean) as Doc[];
   const out: string[] = [];
-  out.push(`### ${displayName(t, m)} {#${anchor(m.kind === 'constructor' ? 'constructor' : m.name)}}\n`);
+  out.push(`### ${displayName(t, m).replace(/</g, '&lt;')} {#${anchor(m.kind === 'constructor' ? 'constructor' : m.name)}}\n`);
 
   const obsolete = group.find(g => g.obsolete !== undefined)?.obsolete;
   if (obsolete !== undefined)
@@ -317,7 +336,7 @@ function renderEnum(t: Type, notes: Notes): string {
 function renderType(t: Type): string {
   const notes = readNotes(t);
   const typeNotes = notes.sections['Type'] ?? {};
-  const name = baseName(t.name);
+  const name = pageName(t);
   const out: string[] = [];
   const description = (lead(md(t.doc?.summary)) || `The \`${t.name}\` ${t.kind}.`).replace(/\n+/g, ' ');
   out.push('---');
@@ -327,7 +346,7 @@ function renderType(t: Type): string {
   out.push(`slug: "${pageUrl(t)}"`);
   out.push(`description: ${JSON.stringify(description.replace(/\\([{}])/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 300))}`);
   out.push('---\n');
-  out.push(`{/* Generated by scripts/gen-api.ts from the Deadworks source. Edit api/notes/${name}.md instead. */}\n`);
+  out.push(`{/* Generated by scripts/gen-api.ts from the Deadworks source. Edit api/notes/${fileName(t)}.md instead. */}\n`);
   // Link, not a plain <a id>, so the broken-anchor check knows each enum value's anchor.
   if (t.kind === 'enum') out.push("import Link from '@docusaurus/Link';\n");
   out.push(`# ${t.name.replace(/</g, '&lt;')}\n`);
@@ -345,7 +364,7 @@ function renderType(t: Type): string {
     return url ? `[\`${b}\`](${url})` : `\`${b}\``;
   });
   if (bases.length) facts.push(`**Inherits / implements:** ${bases.join(', ')}`);
-  const derived = types.filter(o => o.bases.some(b => baseName(b) === name)).map(o => `[\`${o.name}\`](${pageUrl(o)})`);
+  const derived = types.filter(o => o !== t && o.bases.some(b => lookup(b) === t)).map(o => `[\`${o.name}\`](${pageUrl(o)})`);
   if (derived.length) facts.push(`**Derived types:** ${derived.join(', ')}`);
   facts.push(`**Source:** ${source(t.file, t.line)}`);
   out.push(facts.join('  \n') + '\n');
@@ -403,7 +422,7 @@ for (const c of CATEGORIES) {
   index.push('|------|-------------|');
   for (const t of inCat) {
     const d = lead(md(t.doc?.summary)).replace(/\n+/g, ' ').replace(/\|/g, '\\|');
-    index.push(`| [\`${t.name.replace(/</g, '&lt;')}\`](${pageUrl(t)}) | ${d} |`);
+    index.push(`| [\`${t.name}\`](${pageUrl(t)}) | ${d} |`);
   }
   index.push('');
 }
