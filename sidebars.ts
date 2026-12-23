@@ -80,6 +80,7 @@ const sidebars: SidebarsConfig = {
         'features/animation',
         'features/entity-io',
         'features/networking',
+        'features/game-library',
         'features/ui',
       ],
     },

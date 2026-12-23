@@ -101,4 +101,4 @@ sound.Spawn(ekv);
 ## Find a sound to play
 
 - Browse the game's files with [Source2Viewer](https://s2v.app/). Sounds are listed in the `soundevents_*.vsndevts_c` files.
-- Type `soundinfo <name>` in the server console to check that a name exists.
+- Don't use the `soundinfo` command in the server console. It crashes the server.

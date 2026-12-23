@@ -90,7 +90,7 @@ If the file is broken when the server starts, the plugin uses its default settin
 Deadworks ignores a setting your config class doesn't have, such as a misspelled name. The server console warns about it when the config loads:
 
 ```text
-[ConfigManager] WARNING: MyPlugin.jsonc: 'IntervalSecond' (did you mean 'IntervalSeconds'?) isn't a setting My Plugin knows, so it's ignored.
+[ConfigManager] WARNING: MyPlugin.jsonc: 'IntervalSecond' (did you mean 'intervalSeconds'?) isn't a setting My Plugin knows, so it's ignored.
 ```
 
 ## Run code when the config is reloaded

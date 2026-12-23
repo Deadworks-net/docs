@@ -196,9 +196,11 @@ var beam = CBeam.Create(start, end, width: 4f, color: Color.Red);
 To change it later:
 
 ```csharp
-beam.RenderColor = Color.Lime;
+beam.AcceptInput("Color", value: "0 255 0");
 beam.Width = 8f;
 ```
+
+The colour is red, green and blue, each from `0` to `255`. `beam.RenderColor` throws an exception.
 
 :::note
 A beam glows, so it always looks partly transparent. A black beam is invisible.

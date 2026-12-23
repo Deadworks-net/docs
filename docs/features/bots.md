@@ -30,7 +30,7 @@ Without a matchmaking lobby, bots stand still. `SetAiEnabled` turns their AI on:
 Bots.SetAiEnabled(true);
 ```
 
-`Bots.AiEnabled` reads the setting, which is the `citadel_solo_bot_match` cvar.
+`Bots.AiEnabled` reads the setting. The `citadel_solo_bot_match` cvar also turns the AI on, but `AiEnabled` doesn't show it.
 
 ## Lanes and difficulty
 

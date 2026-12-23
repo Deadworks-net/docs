@@ -134,6 +134,45 @@ pawn.Teleport(
 
 Pass `null` for anything you want to leave alone. `pawn.Position` is where they are now.
 
+`angles` doesn't turn a player's camera. To move a player and set where they look, use `TeleportWithView`:
+
+```csharp
+var position = pawn.Position;
+var view = pawn.CameraAngles;
+
+// Later
+pawn.TeleportWithView(position, view);
+```
+
+## Freeze a player
+
+```csharp
+using DeadworksManaged.Api.Utils;
+
+pawn.Freeze(5f);
+```
+
+`Freeze` holds the player in place for 5 seconds. They can look around, but can't move, shoot or use abilities, and nothing can hurt them. Without a duration, the freeze lasts until you call `pawn.Unfreeze()`. To let them take damage, pass `invulnerable: false`.
+
+## Kill or respawn a player
+
+```csharp
+using DeadworksManaged.Api.Utils;
+
+pawn.Kill();
+```
+
+`Kill` works even on a player who can't be hurt. They wait out the usual death timer. To bring them back sooner, call `ForceRespawn`:
+
+```csharp
+if (!pawn.IsAlive)
+    pawn.ForceRespawn();
+```
+
+:::warning
+Don't pass `respawnImmediately: true` to `Kill`. The player then stays dead until you call `ForceRespawn`.
+:::
+
 ## Change a player's hero or team
 
 ```csharp

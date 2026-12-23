@@ -18,7 +18,7 @@ public abstract class AnimOverride : IDisposable
 **Namespace:** `DeadworksManaged.Api`  
 **Inherits / implements:** `IDisposable`  
 **Derived types:** [`AnimOverride<T>`](/api-reference/animation/animoverride-t)  
-**Source:** [Animation/AnimOverride.cs#L16](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L16)
+**Source:** [Animation/AnimOverride.cs#L16](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L16)
 
 ## Notes
 
@@ -36,7 +36,7 @@ The entity whose graph this overrides.
 public CBaseEntity Entity { get; }
 ```
 
-**Source:** [Animation/AnimOverride.cs#L27](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L27)
+**Source:** [Animation/AnimOverride.cs#L27](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L27)
 
 ### AnimOverride.Parameter {#parameter}
 
@@ -48,7 +48,7 @@ The parameter's name.
 public string Parameter { get; }
 ```
 
-**Source:** [Animation/AnimOverride.cs#L30](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L30)
+**Source:** [Animation/AnimOverride.cs#L30](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L30)
 
 ### AnimOverride.Priority {#priority}
 
@@ -60,7 +60,7 @@ Beats other overrides of the same parameter with a lower priority. On a tie, the
 public int Priority { get; }
 ```
 
-**Source:** [Animation/AnimOverride.cs#L33](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L33)
+**Source:** [Animation/AnimOverride.cs#L33](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L33)
 
 ### AnimOverride.IsActive {#isactive}
 
@@ -72,7 +72,7 @@ False once it's removed or has run out.
 public bool IsActive { get; internal set; }
 ```
 
-**Source:** [Animation/AnimOverride.cs#L36](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L36)
+**Source:** [Animation/AnimOverride.cs#L36](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L36)
 
 ### AnimOverride.IsApplied {#isapplied}
 
@@ -84,7 +84,7 @@ True while the graph reads this override's value: it's active, it beats the othe
 public bool IsApplied { get; internal set; }
 ```
 
-**Source:** [Animation/AnimOverride.cs#L42](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L42)
+**Source:** [Animation/AnimOverride.cs#L42](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L42)
 
 ## Methods
 
@@ -98,7 +98,7 @@ Hands the parameter back to the game, or to the next override in line. Does noth
 public void Remove()
 ```
 
-**Source:** [Animation/AnimOverride.cs#L53](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L53)
+**Source:** [Animation/AnimOverride.cs#L53](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L53)
 
 ### AnimOverride.Dispose() {#dispose}
 
@@ -110,7 +110,7 @@ Same as `Remove`.
 public void Dispose()
 ```
 
-**Source:** [Animation/AnimOverride.cs#L59](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L59)
+**Source:** [Animation/AnimOverride.cs#L59](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L59)
 
 ### AnimOverride.ToString() {#tostring}
 
@@ -122,4 +122,4 @@ Returns the parameter, value and priority, for logs.
 public override string ToString()
 ```
 
-**Source:** [Animation/AnimOverride.cs#L62](https://github.com/Deadworks-net/deadworks/blob/79d46e00/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L62)
+**Source:** [Animation/AnimOverride.cs#L62](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Animation/AnimOverride.cs#L62)

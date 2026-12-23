@@ -134,7 +134,7 @@ A `deadworks.jsonc` from an older version doesn't have these sections. Missing s
 | Field | Description |
 |-------|-------------|
 | `permissions.store` | Sets where roles and players come from. `json` is the files on this page. A plugin can add another, such as a database. |
-| `permissions.require_steam_auth` | Makes a player's roles apply only once Steam confirms their account, a few seconds after they join. Until then they only have `default`, so nobody can fake an admin's SteamID. |
+| `permissions.require_steam_auth` | Makes a player's roles apply only once Steam confirms their account, a few seconds after they join. Until then they only have `default`, so nobody can fake an admin's SteamID. With `sv_lan 1`, roles apply at once, because Steam doesn't confirm anyone there. |
 | `admin.show_activity.players` | Sets what players see when an admin does something: `named` (`wisp: slayed lapka`), `anonymous` (`ADMIN: slayed lapka`) or `none` |
 | `admin.show_activity.notified` | Sets the same, for players with `deadworks.admin.notify` |
 | `admin.log_dir` | Sets the folder for the daily admin log, relative to `game/bin/win64` |
@@ -151,6 +151,8 @@ Deadworks locks things down rather than guess, so a broken file can stop people 
 | `roles.jsonc` or `players.jsonc` | When the server starts: nobody has any roles. On a reload: the previous roles are kept. | Fix it and run `dw_perm_reload` |
 | `overrides.jsonc` | When the server starts: players can't run any command, even public ones. On a reload: the previous overrides are kept. | Fix it and run `dw_perm_reload` |
 | `penalties.jsonc` | When the server starts: new players can't join, because bans can't be checked. Later: existing penalties stay enforced, but changes are refused. | Fix it and run `dw_penalties_reload` |
+
+A misspelled setting doesn't break a file. Deadworks ignores it and names it in the server console.
 
 ## Console commands
 

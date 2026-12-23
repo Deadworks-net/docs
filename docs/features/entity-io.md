@@ -105,9 +105,9 @@ public HookResult OnAnythingTouched(EntityOutputEvent e)
 
 `e.CallerClass` is the name of the entity that fired the output.
 
-## Read the value sent with an input or output
+## Read the value sent with an input
 
-Some inputs and outputs carry a value. Read it from `e.Value` with the method for its type.
+Some inputs carry a value. Read it from `e.Value` with the method for its type.
 
 ```csharp
 [EntityInputHook("*", "SetMessage")]
@@ -121,10 +121,14 @@ public HookResult OnSetMessage(EntityInputEvent e)
 }
 ```
 
-`e.Value` also has `AsInt`, `AsFloat`, `AsBool`, `AsVector3`, `AsColor` and `AsEntity`. `AsString` works for any type.
+`e.Value` also has `AsInt`, `AsFloat`, `AsBool`, `AsVector3`, `AsColor` and `AsEntity`. `AsString` works for any type. A value sent with `AcceptInput` is always text. `AsInt` and `AsFloat` return `0` for text, even for a number such as `7`.
 
 :::warning
 `e.Value` stops working once your method returns. Read it inside your method, and don't store it for later.
+:::
+
+:::info
+`e.Value` is empty for outputs, even ones that send a value.
 :::
 
 ## Start and stop listening from code

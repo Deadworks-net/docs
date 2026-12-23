@@ -51,8 +51,10 @@ Add assembly references to the Deadworks API and Google Protobuf DLLs from your 
 ```
 
 :::note
-If your Steam library is in a different location, change each `HintPath` to match. The DLLs are also in the `managed/` folder of this repository.
+If your Steam library is in a different location, change each `HintPath` to match.
 :::
+
+To use the game's own classes, entities and names in your code, also reference the [game library](../../features/game-library#add-the-reference).
 
 ## 4. Configure auto-deploy (optional)
 
@@ -118,7 +120,11 @@ Deadlock/game/bin/win64/managed/plugins/
 
 Copy the full build output to the `Deadlock/game/bin/win64/managed/plugins/` folder.
 
-Deadworks loads plugins when the server starts. Editing a plugin DLL while the server is running hot-reloads it.
+Deadworks loads plugins when the server starts. Editing a plugin DLL while the server is running hot-reloads it. An empty server that hibernates doesn't reload it.
+
+:::warning Rebuild your plugins after a Deadworks update
+A game update can change the numbers behind enums such as `EAbilitySlot`. A compiled plugin keeps the old numbers until you rebuild it, so it can use the wrong slot.
+:::
 
 ## 6. Run Deadworks
 

@@ -43,9 +43,24 @@ Timer.Sequence(step =>
 
 This deals 10 damage every 200 milliseconds. It stops once `step.Run` passes 10 or the target is gone.
 
+## Deal damage the way the game does
+
+`Hurt` takes off the exact amount and ignores armor and resistances. To let them reduce the damage, build the hit yourself and pass it to `ApplyDamage`.
+
+```csharp
+using var info = new CTakeDamageInfo(100f, attacker: shooter);
+info.CitadelDamageType = ECitadelDamageType.Bullet;
+
+target.ApplyDamage(info);
+```
+
+`CitadelDamageType` decides which armor and resistances count. Use `Bullet` for guns, `Ability` for spirit damage and `Melee` for melee.
+
+Always create a `CTakeDamageInfo` with `using`, as above, so it's disposed after use. Make a new one for each target.
+
 ## Run code when something takes damage
 
-Override `OnTakeDamage`. It runs for every hit on the server.
+Override `OnTakeDamage`. It runs for every hit the game deals, and for every `ApplyDamage`.
 
 ```csharp
 public override HookResult OnTakeDamage(TakeDamageEvent ev)
@@ -63,6 +78,8 @@ public override HookResult OnTakeDamage(TakeDamageEvent ev)
 - `ev.Info.Ability`: the ability or item that dealt it.
 
 Both `Attacker` and `Ability` can be `null`.
+
+`OnTakeDamage` doesn't run for `Hurt` or `TakeDamage`.
 
 ## Block damage
 
@@ -111,12 +128,12 @@ public override HookResult OnTakeDamage(TakeDamageEvent ev)
 
 ## Kill an entity
 
-`Hurt` can't guarantee a kill. Build the hit yourself and add the `ForceDeath` flag.
+`Hurt` can't guarantee a kill. Build the hit yourself, add the `ForceDeath` flag and pass it to `TakeDamage`.
 
 ```csharp
 using var info = new CTakeDamageInfo(
     damage: 1f,
-    attacker: null,
+    attacker: target,
     inflictor: null,
     ability: null,
     damageType: 0);
@@ -126,7 +143,9 @@ info.DamageFlags = TakeDamageFlags.ForceDeath | TakeDamageFlags.AllowSuicide;
 target.TakeDamage(info);
 ```
 
-Always create a `CTakeDamageInfo` with `using`, as above, so it's disposed after use.
+:::warning
+Always give the hit an attacker. A deadly `TakeDamage` without one crashes the server.
+:::
 
 ## Change how a hit behaves
 
@@ -140,7 +159,6 @@ Common flags:
 
 - `PreventDeath`: leaves the target on 1 health at worst.
 - `ForceDeath`: always kills.
-- `SuppressDamageModification`: ignores armor and resistances.
 - `SuppressPhysicsForce`: deals no knockback.
 - `SuppressEffects`: shows no visual effects.
 - `SuppressKillCredit`: gives nobody the kill.
