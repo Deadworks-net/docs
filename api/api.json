@@ -1,5 +1,5 @@
 {
-  "commit": "72f4ea17",
+  "commit": "0d2480d1",
   "types": [
     {
       "namespace": "DeadworksManaged.Api",
@@ -3514,6 +3514,36 @@
         {
           "kind": "method",
           "name": "AddModifier",
+          "signature": "public CBaseModifier? AddModifier(string name, Duration duration, Dictionary\u003Cstring, float\u003E? abilityValues = null, CBaseEntity? caster = null, CBaseEntity? ability = null, int team = 0)",
+          "parameters": [
+            "name",
+            "duration",
+            "abilityValues",
+            "caster",
+            "ability",
+            "team"
+          ],
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
+          "line": 243,
+          "doc": {
+            "summary": "Adds a modifier that ends after \u0060duration\u0060.",
+            "returns": "The new modifier, or null if the game refused it.",
+            "example": "\u0060\u0060\u0060csharp\npawn.AddModifier(\u0022modifier_citadel_knockdown\u0022, 3.Seconds());\n\u0060\u0060\u0060",
+            "params": {
+              "name": "VData name of the modifier.",
+              "duration": "How long it lasts. Must be longer than zero.",
+              "abilityValues": "Ability property values to override, by property name."
+            },
+            "typeParams": {},
+            "exceptions": [],
+            "seeAlso": []
+          }
+        },
+        {
+          "kind": "method",
+          "name": "AddModifier",
           "signature": "public CBaseModifier? AddModifier(string name, Dictionary\u003Cstring, float\u003E abilityValues, KeyValues3? kv = null, CBaseEntity? caster = null, CBaseEntity? ability = null, int team = 0)",
           "parameters": [
             "name",
@@ -3526,7 +3556,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 245,
+          "line": 264,
           "doc": {
             "summary": "Adds a modifier with per-instance ability property value overrides. Use this to apply modifiers without a real ability, or to override the default values from the ability\u0027s property map. Property names match the VData\u0027s m_vecAutoRegisterModifierValueFromAbilityPropertyName entries.",
             "example": "pawn.AddModifier(\u0022ability_doorman_bomb/debuff\u0022, kv: kv, abilityValues: new() { [\u0022SlowPercent\u0022] = 100.0f });",
@@ -3546,7 +3576,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 295,
+          "line": 314,
           "doc": {
             "summary": "Removes a specific modifier instance from this entity.",
             "params": {},
@@ -3565,7 +3595,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 300,
+          "line": 319,
           "doc": {
             "summary": "Removes the first modifier matching the given VData name (e.g. \u0022modifier_stunned\u0022) from this entity.",
             "params": {},
@@ -3587,7 +3617,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 311,
+          "line": 330,
           "doc": {
             "summary": "Plays a sound event on this entity.",
             "params": {},
@@ -3603,7 +3633,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 319
+          "line": 338
         },
         {
           "kind": "property",
@@ -3612,7 +3642,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 326
+          "line": 345
         },
         {
           "kind": "property",
@@ -3621,7 +3651,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 329,
+          "line": 348,
           "doc": {
             "summary": "The animation graph posing this entity, such as a hero\u0027s, or null if it doesn\u0027t run one.",
             "params": {},
@@ -3637,7 +3667,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 338,
+          "line": 357,
           "doc": {
             "summary": "Collision property (OBB mins/maxs, bounding radius). Null for entities without a collision representation.",
             "params": {},
@@ -3656,7 +3686,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 349,
+          "line": 368,
           "doc": {
             "summary": "Stops this entity and \u0060other\u0060 colliding with each other. Everything else still collides with both. Undo it with {@cref EnableCollisionsWith}.",
             "params": {},
@@ -3675,7 +3705,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 352,
+          "line": 371,
           "doc": {
             "summary": "Lets this entity and \u0060other\u0060 collide again.",
             "params": {},
@@ -3691,7 +3721,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 355
+          "line": 374
         },
         {
           "kind": "property",
@@ -3700,7 +3730,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 358
+          "line": 377
         },
         {
           "kind": "method",
@@ -3710,7 +3740,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 361,
+          "line": 380,
           "doc": {
             "summary": "Gets the effective max health through the engine virtual call (accounts for modifiers, abilities, buffs).",
             "params": {},
@@ -3729,7 +3759,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 364,
+          "line": 383,
           "doc": {
             "summary": "Heals the entity by the specified amount (clamped to max health). Returns the actual amount healed.",
             "params": {},
@@ -3745,7 +3775,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 367
+          "line": 386
         },
         {
           "kind": "property",
@@ -3754,7 +3784,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 370
+          "line": 389
         },
         {
           "kind": "property",
@@ -3763,7 +3793,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 371
+          "line": 390
         },
         {
           "kind": "property",
@@ -3772,7 +3802,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 375,
+          "line": 394,
           "doc": {
             "summary": "Engine flag bits (on-ground, ducking, client, in-vehicle, godmode, etc.). See {@cref EntityFlags}.",
             "params": {},
@@ -3788,7 +3818,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 378,
+          "line": 397,
           "doc": {
             "summary": "True if this entity has the {@cref EntityFlags.FakeClient} flag set (i.e. it is a bot).",
             "params": {},
@@ -3804,7 +3834,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 382,
+          "line": 401,
           "doc": {
             "summary": "The entity this entity is standing on, or null if airborne.",
             "params": {},
@@ -3820,7 +3850,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 384,
+          "line": 403,
           "doc": {
             "summary": "Returns true if this entity is on the ground (has a valid ground entity).",
             "params": {},
@@ -3836,7 +3866,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 388,
+          "line": 407,
           "doc": {
             "summary": "The entity\u0027s absolute velocity.",
             "params": {},
@@ -3852,7 +3882,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 391
+          "line": 410
         },
         {
           "kind": "property",
@@ -3861,7 +3891,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 400,
+          "line": 419,
           "doc": {
             "summary": "How this entity is moving right now. Change it with {@cref SetMoveType}.",
             "remarks": "This can differ from what you set: the \u0060noclip\u0060 cheat command and abilities or items that change movement win while they\u0027re active, and an entity attached to another one usually reads {@cref Api.MoveType.None}.",
@@ -3881,7 +3911,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 411,
+          "line": 430,
           "doc": {
             "summary": "Changes how this entity moves. Use {@cref Api.MoveType.None} to freeze a hero in place, {@cref Api.MoveType.NoClip} to let them fly through walls, and {@cref Api.MoveType.Walk} to give them normal movement back. Takes effect straight away.",
             "remarks": "The \u0060noclip\u0060 cheat command and abilities or items that change movement override your value while they\u0027re active. It applies again once they end.",
@@ -3898,7 +3928,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 422,
+          "line": 441,
           "doc": {
             "summary": "This entity\u0027s gravity multiplier: 1 is normal, 0.5 is half gravity, 2 is double and 0 is no gravity. Change it with {@cref SetGravityScale}.",
             "remarks": "Abilities and items that change gravity multiply on top of this, so it isn\u0027t always the gravity the entity actually feels.",
@@ -3918,7 +3948,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 428,
+          "line": 447,
           "doc": {
             "summary": "Changes this entity\u0027s gravity multiplier: 1 is normal, 0.5 is half gravity, 2 is double and 0 turns gravity off. Takes effect straight away. Abilities and items that change gravity multiply on top of it.",
             "params": {},
@@ -3934,7 +3964,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 434,
+          "line": 453,
           "doc": {
             "summary": "True for entities that can have a model, such as heroes, NPCs, props, beams and world text. Only these have a {@cref RenderColor}, and only these can use {@cref SetModel} and {@cref ModelName}.",
             "params": {},
@@ -3950,7 +3980,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 452,
+          "line": 471,
           "doc": {
             "summary": "Tint and transparency of the entity\u0027s model. {@cref Color.White} means no tint. Lowering alpha only makes the entity see-through if it renders translucently.",
             "remarks": "Only entities with a model have one (see {@cref IsModelEntity}). On anything else, like a player controller, reading or setting it throws.",
@@ -3972,7 +4002,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 468,
+          "line": 487,
           "doc": {
             "summary": "Which way the entity faces, as (pitch, yaw, roll) in degrees. Change it with {@cref SetRotation}.",
             "params": {},
@@ -3991,7 +4021,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 474,
+          "line": 493,
           "doc": {
             "summary": "Turns the entity to face \u0060rotation\u0060 (pitch, yaw, roll in degrees) without moving it. On a hero this doesn\u0027t turn the player\u0027s view; use \u0060CCitadelPlayerController.SetCameraAngles\u0060 for that.",
             "params": {},
@@ -4007,7 +4037,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 477
+          "line": 496
         },
         {
           "kind": "property",
@@ -4016,7 +4046,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 486
+          "line": 505
         },
         {
           "kind": "method",
@@ -4032,7 +4062,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 494,
+          "line": 513,
           "doc": {
             "summary": "Applies damage to this entity (convenience wrapper around {@cref TakeDamage}).",
             "params": {},
@@ -4051,7 +4081,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 519,
+          "line": 538,
           "doc": {
             "summary": "Deals damage to this entity the way the game does, so the target\u0027s resistances and other damage modifiers apply. {@cref IDeadworksPlugin.OnTakeDamage} is called for it.",
             "remarks": "Set {@cref CTakeDamageInfo.CitadelDamageType} to the kind of damage you are dealing (for example {@cref ECitadelDamageType.Bullet} or {@cref ECitadelDamageType.Ability}), since it decides which modifiers apply. It starts out as {@cref ECitadelDamageType.None}.\n\nThe final amount is written back into \u0060info\u0060, so use a new {@cref CTakeDamageInfo} for each call. Reusing one, for example for every target of an area attack, applies the modifiers again each time.\n\nCalling this from inside an {@cref IDeadworksPlugin.OnTakeDamage} handler triggers that handler again, so guard against loops (for example when reflecting damage back at the attacker).",
@@ -4071,7 +4101,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 528,
+          "line": 547,
           "doc": {
             "summary": "Deals exactly the damage in \u0060info\u0060, ignoring the target\u0027s resistances and other damage modifiers. {@cref IDeadworksPlugin.OnTakeDamage} is not called. Use {@cref ApplyDamage} for damage that should behave like the game\u0027s own.",
             "params": {},
@@ -4090,7 +4120,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 533,
+          "line": 552,
           "doc": {
             "summary": "Sets the model for this entity (e.g. \u0022models/heroes_wip/werewolf/werewolf.vmdl\u0022).",
             "params": {},
@@ -4106,7 +4136,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 541,
+          "line": 560,
           "doc": {
             "summary": "The current model path for this entity (e.g. \u0022models/heroes_wip/werewolf/werewolf.vmdl\u0022), or empty if unset.",
             "params": {},
@@ -4125,7 +4155,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 549,
+          "line": 568,
           "doc": {
             "summary": "Sets this entity\u0027s model scale (1.0 = default).",
             "params": {},
@@ -4145,7 +4175,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 554,
+          "line": 573,
           "doc": {
             "summary": "Read any schema field by class and field name. For repeated access, prefer a static {@cref SchemaAccessor\u003CT\u003E} instead.",
             "params": {},
@@ -4166,7 +4196,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Entities/CBaseEntity.cs",
-          "line": 558,
+          "line": 577,
           "doc": {
             "summary": "Write any schema field by class and field name. For repeated access, prefer a static {@cref SchemaAccessor\u003CT\u003E} instead.",
             "params": {},
@@ -6331,7 +6361,7 @@
           "file": "managed/DeadworksManaged.Api/Entities/CCitadelPlayerPawn.cs",
           "line": 279,
           "doc": {
-            "summary": "Gives an imbuable item to this pawn and imbues it into the ability in\r\n - the managed equivalent of giveitem \u0026lt;item\u0026gt; \u0026lt;slot\u0026gt;.\r\n\r\nNothing is granted unless the whole operation can succeed, so a rejected pairing never\r\nleaves the pawn holding an unattached item. Use\r\n when you\r\nneed to know why it failed.\r\n\r\nInternal item name, e.g. \u0022upgrade_echo_shard\u0022.\r\n\r\nAbility to imbue into. The four imbuable slots are \r\nthrough  (indices 0-3).\r\n\r\nShould the enhanced version of the item be given\r\nShould the corrupted version of the item be given. Items without a corrupted version are unaffected.\r\nThe new item entity, or null on failure.",
+            "summary": "Gives an imbuable item to this pawn and imbues it into the ability in\r\n - the managed equivalent of giveitem \u0026lt;item\u0026gt; \u0026lt;slot\u0026gt;.\r\n\r\nNothing is granted unless the whole operation can succeed, so a rejected pairing never\r\nleaves the pawn holding an unattached item. Use\r\n when you\r\nneed to know why it failed.\r\n\r\nInternal item name, e.g. \u0022upgrade_ability_power_shard\u0022.\r\n\r\nAbility to imbue into. The four imbuable slots are \r\nthrough  (indices 0-3).\r\n\r\nShould the enhanced version of the item be given\r\nShould the corrupted version of the item be given. Items without a corrupted version are unaffected.\r\nThe new item entity, or null on failure.",
             "params": {},
             "typeParams": {},
             "exceptions": [],
@@ -10437,11 +10467,18 @@
         {
           "kind": "property",
           "name": "ServerOnly",
-          "signature": "public bool ServerOnly { get; set; }",
+          "signature": "public bool ServerOnly { get; set; } = true;",
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/ConCommands/ConVarAttribute.cs",
-          "line": 12
+          "line": 17,
+          "doc": {
+            "summary": "Only the server console and RCON may set it. Set to false to let every player set it from their own game console: there is no permission check.",
+            "params": {},
+            "typeParams": {},
+            "exceptions": [],
+            "seeAlso": []
+          }
         },
         {
           "kind": "constructor",
@@ -10453,7 +10490,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/ConCommands/ConVarAttribute.cs",
-          "line": 14
+          "line": 19
         }
       ]
     },
@@ -11389,7 +11426,7 @@
         {
           "kind": "field",
           "name": "Version",
-          "signature": "public const string Version = \u0022v0.6.9\u0022;",
+          "signature": "public const string Version = \u0022v0.6.11\u0022;",
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Deadworks.cs",
@@ -12172,7 +12209,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Timer/Duration.cs",
-          "line": 22
+          "line": 24
         }
       ]
     },
@@ -19014,10 +19051,10 @@
       "folder": "Events",
       "declaration": "public readonly unsafe struct EntityIOValue",
       "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-      "line": 13,
+      "line": 16,
       "doc": {
         "summary": "Typed accessor for the variant value carried by an entity I/O input or output hook.",
-        "remarks": "Holds a pointer to the native \u0060variant_t\u0060 for the duration of the hook callback. Do not retain an {@cref EntityIOValue} past the callback\u0027s return \u2014 the native pointer becomes invalid. If you need to retain the value, call the typed accessor (e.g. {@cref AsString}) immediately and store the result.",
+        "remarks": "A value sent with {@cref CBaseEntity.AcceptInput} is always text. The number, boolean, vector and color accessors parse it, so \u0060\u00227\u0022\u0060 reads as 7 and \u0060\u00221 2 3\u0022\u0060 as a vector.\n\nHolds a pointer to the native \u0060variant_t\u0060 for the duration of the hook callback. Do not retain an {@cref EntityIOValue} past the callback\u0027s return \u2014 the native pointer becomes invalid. If you need to retain the value, call the typed accessor (e.g. {@cref AsString}) immediately and store the result.",
         "params": {},
         "typeParams": {},
         "exceptions": [],
@@ -19032,7 +19069,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 21,
+          "line": 24,
           "doc": {
             "summary": "The Source 2 field type of the underlying variant. {@cref FieldType.Void} for null variants.",
             "params": {},
@@ -19048,7 +19085,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 24,
+          "line": 27,
           "doc": {
             "summary": "True if the variant is null or holds no value.",
             "params": {},
@@ -19065,7 +19102,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 27,
+          "line": 30,
           "doc": {
             "summary": "Returns the value as a string using Source 2\u0027s built-in formatter. Works for any variant type.",
             "params": {},
@@ -19082,9 +19119,9 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 34,
+          "line": 37,
           "doc": {
-            "summary": "Converts the variant to a 32-bit signed integer. Returns 0 if the conversion is not supported.",
+            "summary": "Converts the variant to a 32-bit signed integer. Returns 0 if it isn\u0027t a number.",
             "params": {},
             "typeParams": {},
             "exceptions": [],
@@ -19099,9 +19136,9 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 37,
+          "line": 40,
           "doc": {
-            "summary": "Converts the variant to a 64-bit signed integer. Returns 0 if the conversion is not supported.",
+            "summary": "Converts the variant to a 64-bit signed integer. Returns 0 if it isn\u0027t a number.",
             "params": {},
             "typeParams": {},
             "exceptions": [],
@@ -19116,7 +19153,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 40,
+          "line": 43,
           "doc": {
             "summary": "Converts the variant to a 32-bit unsigned integer.",
             "params": {},
@@ -19133,9 +19170,9 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 43,
+          "line": 46,
           "doc": {
-            "summary": "Converts the variant to a 32-bit float. Returns 0 if the conversion is not supported.",
+            "summary": "Converts the variant to a 32-bit float. Returns 0 if it isn\u0027t a number.",
             "params": {},
             "typeParams": {},
             "exceptions": [],
@@ -19150,9 +19187,9 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 46,
+          "line": 49,
           "doc": {
-            "summary": "Converts the variant to a 64-bit float. Returns 0 if the conversion is not supported.",
+            "summary": "Converts the variant to a 64-bit float. Returns 0 if it isn\u0027t a number.",
             "params": {},
             "typeParams": {},
             "exceptions": [],
@@ -19167,7 +19204,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 49,
+          "line": 52,
           "doc": {
             "summary": "Converts the variant to a boolean.",
             "params": {},
@@ -19184,7 +19221,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 52,
+          "line": 55,
           "doc": {
             "summary": "Reads the variant as a 3D vector (Vector, QAngle, PositionVector). Returns zero for other types.",
             "params": {},
@@ -19201,7 +19238,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 60,
+          "line": 63,
           "doc": {
             "summary": "Reads the variant as a 2D vector. Returns zero for other types.",
             "params": {},
@@ -19218,7 +19255,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 68,
+          "line": 71,
           "doc": {
             "summary": "Reads the variant as a 4D vector or quaternion. Returns zero for other types.",
             "params": {},
@@ -19235,7 +19272,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 76,
+          "line": 79,
           "doc": {
             "summary": "Reads the variant as an RGBA color. Returns transparent black for non-color variants.",
             "params": {},
@@ -19252,7 +19289,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 87,
+          "line": 90,
           "doc": {
             "summary": "Resolves the variant as a {@cref CBaseEntity}. Returns null for non-ehandle variants or invalid handles.",
             "params": {},
@@ -19268,7 +19305,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Events/EntityIOValue.cs",
-          "line": 94,
+          "line": 97,
           "doc": {
             "summary": "Empty/null variant value (no underlying native pointer).",
             "params": {},
@@ -25564,7 +25601,7 @@
       "file": "managed/DeadworksManaged.Api/ItemInfo.cs",
       "line": 7,
       "doc": {
-        "summary": "Lookups against item definitions by internal name (e.g. \u0060\u0022upgrade_echo_shard\u0022\u0060). These read the item\u0027s VData, so they work before the item has ever been granted.",
+        "summary": "Lookups against item definitions by internal name (e.g. \u0060\u0022upgrade_ability_power_shard\u0022\u0060). These read the item\u0027s VData, so they work before the item has ever been granted.",
         "params": {},
         "typeParams": {},
         "exceptions": [],
@@ -34691,7 +34728,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 43,
+          "line": 53,
           "doc": {
             "summary": "Per-recipient subtitle send rate, in frames/s. Defaults to 24.",
             "params": {},
@@ -34707,7 +34744,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 49,
+          "line": 59,
           "doc": {
             "summary": "Per-recipient burst capacity (token-bucket size). Defaults to 24.",
             "params": {},
@@ -34723,7 +34760,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 62,
+          "line": 72,
           "doc": {
             "summary": "Per-recipient wire budget in bytes/s. Defaults to 16 KB/s.\n\nThis is the budget that matters: frames go out on the reliable net channel, which disconnects the client on overflow rather than throttling. Raise it only with real players on a real server, watching for choke and drops.",
             "params": {},
@@ -34739,7 +34776,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 82,
+          "line": 92,
           "doc": {
             "summary": "Frames per second this channel can actually deliver, derived from {@cref CaptionLengthSeconds} and the client\u0027s six-caption display pool. Read-only.\n\nPace recurring updates against this. Offering frames faster than the channel drains does not increase throughput \u2014 it just grows the queue and adds latency, because a frame is only as useful as the moment it arrives. Your achievable byte rate is roughly \u0060MaxFramesPerSecond \u00D7 bytes-per-update\u0060; to go faster, send more per frame rather than more frames.",
             "params": {},
@@ -34755,7 +34792,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 98,
+          "line": 108,
           "doc": {
             "summary": "How long each caption frame lives on the client, in seconds. Defaults to 0.2.\n\nThis governs throughput, not bandwidth. The client renders at most six captions at a time and silently discards any beyond that, so the channel tops out at \u00606 / CaptionLengthSeconds\u0060 frames per second \u2014 about 5/s at the game\u0027s default linger, which is why the transport felt slow regardless of rate or frame size. The send rate is clamped to stay inside this automatically.\n\nLower means more throughput but less time for the client to build its panel and for the mod to read it. Do not go near a frame time.",
             "params": {},
@@ -34771,7 +34808,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 114,
+          "line": 124,
           "doc": {
             "summary": "The client\u0027s \u0060cc_linger_time\u0060, which is added to every caption\u0027s own length to get its expiry. Defaults to 0.3, matching what the addon asserts on the client.\n\nThis is not a knob you set to change client behaviour \u2014 the addon owns that. It exists so {@cref MaxFramesPerSecond} tells the truth. If you ship an addon with a different \u0060CC_LINGER\u0060, set the same value here or the channel will pace itself against a pool that recycles slower than it thinks.",
             "params": {},
@@ -34787,7 +34824,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 128,
+          "line": 138,
           "doc": {
             "summary": "Bytes of wire payload per caption frame. Defaults to 3800.\n\nHard-capped just under 4000: the client copies caption text into a fixed \u0060char[4096]\u0060 stack buffer with no bounds check, so larger frames corrupt its stack. Larger frames are otherwise strictly better \u2014 each frame costs one usermessage, so fewer/fatter frames means less reliable-channel pressure for the same payload.",
             "params": {},
@@ -34803,7 +34840,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 144,
+          "line": 154,
           "doc": {
             "summary": "A client discarded its UI and needs its layouts re-sent. The argument is the player slot.\n\nThe client tears everything down if server frames stop arriving for a few seconds \u2014 a hitch is enough \u2014 and it cannot rebuild on its own, because layouts live on the server. Any plugin that ships a panel should re-send it here, otherwise that player\u0027s UI stays blank until they reconnect. Re-sending is idempotent: precache/show simply replaces whatever the client had.",
             "params": {},
@@ -34822,7 +34859,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 152,
+          "line": 162,
           "doc": {
             "summary": "Whether the player at \u0060slot\u0060 has the Deadworks client bootstrap, the addon the Deadworks launcher installs. Without it they see none of the server\u0027s UI. It reports in once their game has loaded the map, usually within a few seconds of {@cref IDeadworksPlugin.OnClientFullConnect}, so false straight after joining doesn\u0027t mean they lack it. It also reads false for a moment while their UI rebuilds after a hitch.",
             "params": {},
@@ -34841,7 +34878,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 166,
+          "line": 176,
           "doc": {
             "summary": "Panel ids the client at \u0060slot\u0060 supplies its own layout for, reported on the handshake. Empty until that client acks.\n\nSending a layout for one of these replaces the client\u0027s own tree, which is almost never what you want \u2014 check here before shipping a panel whose id an addon might also claim.\n\nEmpty means unknown, not none: a stock client and one whose addon predates the field both report nothing. Use it to avoid stepping on a panel you know about, not to prove one isn\u0027t there.",
             "params": {},
@@ -34861,7 +34898,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 173,
+          "line": 183,
           "doc": {
             "summary": "Whether that client registered \u0060panelId\u0060 itself. See {@cref ClientPanels} \u2014 false can also mean \u0022hasn\u0027t said\u0022.",
             "params": {},
@@ -34881,7 +34918,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 187,
+          "line": 197,
           "doc": {
             "summary": "What became of the runtime addon you sent this client with {@cref UIPanel.LoadXml}.\n\nA client whose VPK isn\u0027t mounted reports {@cref AddonState.Failed}, which is your cue to fall back to a code-driven panel rather than stream updates at something that isn\u0027t there.",
             "params": {},
@@ -34901,7 +34938,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 191,
+          "line": 201,
           "doc": {
             "summary": "Shorthand for \u0060Addon(...) == AddonState.Ready\u0060.",
             "params": {},
@@ -34917,7 +34954,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 198,
+          "line": 208,
           "doc": {
             "summary": "A client reported a change in one of its runtime addons: (slot, panelId, state). Fires once per transition, so it is safe to drive fallback logic from.",
             "params": {},
@@ -34936,7 +34973,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 219,
+          "line": 229,
           "doc": {
             "summary": "Plain Panel container (no flow direction).",
             "params": {},
@@ -34955,7 +34992,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 222,
+          "line": 232,
           "doc": {
             "summary": "Panel container that flows children top-to-bottom.",
             "params": {},
@@ -34974,7 +35011,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 225,
+          "line": 235,
           "doc": {
             "summary": "Panel container that flows children left-to-right.",
             "params": {},
@@ -34994,7 +35031,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 228,
+          "line": 238,
           "doc": {
             "summary": "Label element. The id is auto-bound to {@cref UIPanel.Set} updates with the same key.",
             "params": {},
@@ -35016,7 +35053,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 235,
+          "line": 245,
           "doc": {
             "summary": "Button element. When clicked, the bootstrap dispatches \u0060dw_ui \u003CpanelId\u003E|\u003CclickEvent\u003E|\u003Cargs...\u003E\u0060, which is routed to handlers registered via {@cref UIPanel.On}.",
             "params": {},
@@ -35036,7 +35073,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 244,
+          "line": 254,
           "doc": {
             "summary": "Image element. \u0060src\u0060 is a Panorama path \u2014 typically \u0060file://{images}/\u003Caddon\u003E/\u003Cfile\u003E.vtex\u0060 referring to the compiled texture (the source \u0060.png\u0060 sits next to it in the mod tree). The bootstrap calls \u0060SetImage\u0060 on the resulting panel.",
             "params": {},
@@ -35174,7 +35211,7 @@
       "folder": "UI",
       "declaration": "public sealed class UIEvent",
       "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-      "line": 469,
+      "line": 479,
       "doc": {
         "summary": "An event dispatched from the panorama panel back to the server.",
         "params": {},
@@ -35191,7 +35228,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 470
+          "line": 480
         },
         {
           "kind": "property",
@@ -35200,7 +35237,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 471
+          "line": 481
         },
         {
           "kind": "property",
@@ -35209,7 +35246,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 472
+          "line": 482
         },
         {
           "kind": "property",
@@ -35218,7 +35255,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 473
+          "line": 483
         },
         {
           "kind": "method",
@@ -35231,7 +35268,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 479
+          "line": 489
         }
       ]
     },
@@ -35620,7 +35657,7 @@
       "folder": "UI",
       "declaration": "public sealed class UIPanel",
       "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-      "line": 252,
+      "line": 262,
       "doc": {
         "summary": "Handle for a logical UI panel. Methods enqueue updates onto each recipient\u0027s rate-limited queue; the actual subtitles are emitted from the host runtime\u0027s per-frame tick. Field updates are coalesced latest-wins per \u0060(panel, key)\u0060.",
         "params": {},
@@ -35637,7 +35674,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 253
+          "line": 263
         },
         {
           "kind": "method",
@@ -35651,7 +35688,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 259,
+          "line": 269,
           "doc": {
             "summary": "Reliable field update \u2014 eventually delivered, latest value wins.",
             "params": {},
@@ -35672,7 +35709,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 263,
+          "line": 273,
           "doc": {
             "summary": "Best-effort field update \u2014 dropped under bandwidth pressure, latest value wins.",
             "params": {},
@@ -35694,7 +35731,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 286,
+          "line": 296,
           "doc": {
             "summary": "Change one style property on a node already in the panel\u0027s tree, without rebuilding it.\n\n\u0060nodeId\u0060 is the node\u0027s \u0060Id\u0060, resolved client-side. Patches coalesce latest-wins per \u0060(node, property)\u0060, so calling this every frame is safe: offering updates faster than the channel drains costs nothing but intermediate values. {@cref BuildLayout} has no such coalescing \u2014 driving it per-frame grows an unbounded backlog and the panel falls progressively further behind.\n\nFor anything whose path is known in advance, prefer one patch plus a CSS transition over a stream of them:\n\n\u0060\u0060\u0060csharp\nUI.Panel(\u0022hud\u0022).SetStyle(to, \u0022bar\u0022, \u0022transition-duration\u0022, \u002230s\u0022);\nUI.Panel(\u0022hud\u0022).SetStyle(to, \u0022bar\u0022, \u0022width\u0022, \u00220%\u0022);\n\u0060\u0060\u0060\n\nThe client then interpolates at its own framerate, which is smoother than this channel could ever be and costs nothing after the first patch.",
             "params": {},
@@ -35715,7 +35752,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 293,
+          "line": 303,
           "doc": {
             "summary": "Change several style properties on one node at once. Cheaper than separate {@cref SetStyle} calls \u2014 they share the node id on the wire.",
             "params": {},
@@ -35739,7 +35776,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 339,
+          "line": 349,
           "doc": {
             "summary": "Change \u0060property\u0060 to \u0060value\u0060 over \u0060duration\u0060, letting the client interpolate.\n\nThis is the form to reach for whenever the destination is known in advance. A thirty-second bar is one call, not one call per frame: the client animates at its own rate, the result is smoother than this channel could deliver, and it keeps running through a server hitch because the server is no longer involved.\n\nEquivalent to declaring {@cref UINodeExtensions.WithTransition} on the node and then calling {@cref SetStyle}, and safe to call on a node that already declares one.",
             "params": {},
@@ -35758,7 +35795,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 348,
+          "line": 358,
           "doc": {
             "summary": "Tells the panel script to clear its state.",
             "params": {},
@@ -35777,7 +35814,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 356,
+          "line": 366,
           "doc": {
             "summary": "Frees the mouse cursor for each recipient so they can click this panel\u0027s buttons. While it\u0027s free they can\u0027t move, aim or cast. It stays free until {@cref ReleaseCursor} or {@cref DestroyLayout}; when several panels ask for it, it stays free until the last one lets go.",
             "params": {},
@@ -35796,7 +35833,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 360,
+          "line": 370,
           "doc": {
             "summary": "Gives back the cursor this panel asked for with {@cref RequestCursor}.",
             "params": {},
@@ -35816,7 +35853,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 364,
+          "line": 374,
           "doc": {
             "summary": "Sends an opaque text payload to the panel script\u0027s onRaw handler.",
             "params": {},
@@ -35836,7 +35873,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 373,
+          "line": 383,
           "doc": {
             "summary": "Replace the panel\u0027s DOM tree on each recipient. The bootstrap creates a host panel under the HUD root if needed, wipes any existing children, and walks the tree calling \u0060$.CreatePanel\u0060 for each node. Subsequent {@cref Set} calls on the same panel auto-bind to Labels by id.",
             "params": {},
@@ -35855,7 +35892,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 379,
+          "line": 389,
           "doc": {
             "summary": "Destroy the panel\u0027s host on each recipient and forget its registration.",
             "params": {},
@@ -35875,7 +35912,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 389,
+          "line": 399,
           "doc": {
             "summary": "Ship the layout to each recipient and let the bootstrap parse \u002B cache it without instantiating a host. After this completes, a much smaller {@cref Show} call (a single chunk, no payload) renders the panel instantly. Useful for HUDs whose structure stays fixed and only field values change at runtime \u2014 precache once, set fields freely.",
             "params": {},
@@ -35894,7 +35931,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 400,
+          "line": 410,
           "doc": {
             "summary": "Render a previously-precached panel on each recipient. No-op (and logs on the client) if the panel was never precached. Pre-existing state from {@cref Set} calls is auto-applied to matching Labels after the host is created.",
             "params": {},
@@ -35914,7 +35951,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 410,
+          "line": 420,
           "doc": {
             "summary": "Tell the bootstrap to \u0060BLoadLayout\u0060 an XML file from the client\u0027s mod tree under a fresh host panel. The XML\u0027s own \u0060\u003Cscripts\u003E\u0060 block runs in an isolated domain, so the addon must be self-contained (no \u0060DW\u0060 access from inside). Use {@cref DestroyLayout} to tear it down.",
             "params": {},
@@ -35933,7 +35970,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 424,
+          "line": 434,
           "doc": {
             "summary": "Re-send whatever layout each recipient was last given for this panel, tearing the addon down and rebuilding it. The path comes from what the channel already retained, so you don\u0027t have to pass it again.\n\nExists for the edit loop: change an addon\u0027s .xml or .js and reload it without restarting the client. Returns how many recipients had a layout to reload.",
             "params": {},
@@ -35954,7 +35991,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 434,
+          "line": 444,
           "doc": {
             "summary": "Append a subtree under an existing node in the panel\u0027s host. Far cheaper than {@cref BuildLayout} when only a small piece of the tree is changing \u2014 typical row addition fits in 1\u20132 wire chunks. \u0060parentId\u0060 must match a node id inside the existing tree (resolved client-side via \u0060FindChildTraverse\u0060).",
             "params": {},
@@ -35974,7 +36011,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 442,
+          "line": 452,
           "doc": {
             "summary": "Remove a child node by id from the panel\u0027s host. Single-chunk wire op.",
             "params": {},
@@ -35991,7 +36028,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 449,
+          "line": 459,
           "doc": {
             "summary": "Begin building a multi-op message that ships in one logical send.",
             "params": {},
@@ -36011,7 +36048,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/UI/UI.cs",
-          "line": 455,
+          "line": 465,
           "doc": {
             "summary": "Register a handler for an event the panel fires client-side via \u0060DW.send(panelId, eventName, ...args)\u0060. Latest registration wins.",
             "params": {},
@@ -36282,11 +36319,11 @@
       "folder": "Utils",
       "declaration": "public sealed class Zone : IDisposable",
       "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-      "line": 39,
+      "line": 42,
       "doc": {
-        "summary": "A box in the world that tells you when players walk into it and out of it, through {@cref Entered} and {@cref Left}. Use it for checkpoints, start and finish lines, reset areas, safe areas, or anything else you\u0027d otherwise check by hand every frame.",
+        "summary": "A box or sphere in the world that tells you when players walk into it and out of it, through {@cref Entered} and {@cref Left}. Use it for checkpoints, start and finish lines, reset areas, safe areas, or anything else you\u0027d otherwise check by hand every frame.",
         "remarks": "Zones check each player\u0027s position every game tick. The position is at the hero\u0027s feet, so to catch a player standing in an area, start the box a little below the floor and go up to about head height. Dead players, and players who haven\u0027t picked a hero yet, count as outside every zone.\n\nBecause positions are only checked once a tick, a fast player (dashing, on a zipline) can cross a thin zone between two checks without ever being inside. Make zones that catch moving players, like finish lines, at least 100 units deep in the direction they\u0027re crossed.\n\nA zone keeps working until you call {@cref Dispose} or your plugin unloads. To show it in the world, draw it with \u0060CBeam.CreateBox(zone.Mins, zone.Maxs)\u0060.",
-        "example": "\u0060\u0060\u0060csharp\nvar finish = new Zone(new Vector3(-100, -100, 0), new Vector3(100, 100, 128)) { Name = \u0022finish\u0022 };\nfinish.Entered \u002B= (zone, player, pawn) =\u003E Chat.PrintToChat(player, \u0022You finished!\u0022);\n\nvar safeSpot = new Vector3(0, 0, 64);\nvar pit = new Zone(new Vector3(-500, -500, -300), new Vector3(500, 500, -200));\npit.Entered \u002B= (zone, player, pawn) =\u003E pawn.Teleport(position: safeSpot);\n\u0060\u0060\u0060",
+        "example": "\u0060\u0060\u0060csharp\nvar finish = new Zone(new Vector3(-100, -100, 0), new Vector3(100, 100, 128)) { Name = \u0022finish\u0022 };\nfinish.Entered \u002B= (zone, player, pawn) =\u003E Chat.PrintToChat(player, \u0022You finished!\u0022);\n\nvar safeSpot = new Vector3(0, 0, 64);\nvar pit = new Zone(new Vector3(-500, -500, -300), new Vector3(500, 500, -200));\npit.Entered \u002B= (zone, player, pawn) =\u003E pawn.Teleport(position: safeSpot);\n\nvar aura = Zone.Around(hero, 400);\naura.Entered \u002B= (zone, player, pawn) =\u003E Chat.PrintToChat(player, \u0022You feel watched.\u0022);\n\u0060\u0060\u0060",
         "params": {},
         "typeParams": {},
         "exceptions": [],
@@ -36303,7 +36340,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 46,
+          "line": 52,
           "doc": {
             "summary": "Optional label, handy in logs and when one handler serves several zones.",
             "params": {},
@@ -36319,7 +36356,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 49,
+          "line": 55,
           "doc": {
             "summary": "Anything you want to attach to the zone, such as a checkpoint number.",
             "params": {},
@@ -36335,7 +36372,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 55,
+          "line": 61,
           "doc": {
             "summary": "Turns the zone on and off. While off, everyone counts as outside: players inside get {@cref Left}, and no {@cref Entered} fires until it\u0027s turned back on.",
             "params": {},
@@ -36351,7 +36388,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 61,
+          "line": 67,
           "doc": {
             "summary": "Fires when a player gets inside the zone, whether they walked, teleported or respawned there. Along with the player you get their hero, which is alive and inside the zone.",
             "params": {},
@@ -36367,7 +36404,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 67,
+          "line": 73,
           "doc": {
             "summary": "Fires when a player who was inside leaves, dies or loses their hero. Moving the zone off them or turning it off counts too. Along with the player you get their hero, which may be dead, or null if they no longer have one.",
             "params": {},
@@ -36387,7 +36424,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 74,
+          "line": 80,
           "doc": {
             "summary": "Creates a zone between two opposite corners, given in any order.",
             "params": {},
@@ -36407,7 +36444,7 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 84,
+          "line": 90,
           "doc": {
             "summary": "Creates a zone of the given \u0060size\u0060 with its middle at \u0060center\u0060.",
             "params": {},
@@ -36428,9 +36465,49 @@
           "isStatic": true,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 93,
+          "line": 99,
           "doc": {
             "summary": "Creates a zone from a point and corners relative to it, the way map triggers are set up. For example, an origin on the floor with \u0060minsOffset\u0060 (-64, -64, -8) and \u0060maxsOffset\u0060 (64, 64, 96) covers a 128 wide area from just below the floor to about head height.",
+            "params": {},
+            "typeParams": {},
+            "exceptions": [],
+            "seeAlso": []
+          }
+        },
+        {
+          "kind": "method",
+          "name": "Sphere",
+          "signature": "public static Zone Sphere(Vector3 center, float radius)",
+          "parameters": [
+            "center",
+            "radius"
+          ],
+          "isStatic": true,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
+          "line": 104,
+          "doc": {
+            "summary": "Creates a round zone. The radius is measured to a hero\u0027s feet.",
+            "params": {},
+            "typeParams": {},
+            "exceptions": [],
+            "seeAlso": []
+          }
+        },
+        {
+          "kind": "method",
+          "name": "Around",
+          "signature": "public static Zone Around(CBaseEntity entity, float radius)",
+          "parameters": [
+            "entity",
+            "radius"
+          ],
+          "isStatic": true,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
+          "line": 111,
+          "doc": {
+            "summary": "Creates a round zone that follows \u0060entity\u0060, such as an aura around a hero. See {@cref Follow}.",
             "params": {},
             "typeParams": {},
             "exceptions": [],
@@ -36444,7 +36521,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 97,
+          "line": 120,
           "doc": {
             "summary": "The corner with the lowest coordinates. Setting it beyond {@cref Maxs} on an axis swaps the two on that axis.",
             "params": {},
@@ -36460,7 +36537,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 103,
+          "line": 126,
           "doc": {
             "summary": "The corner with the highest coordinates. Setting it below {@cref Mins} on an axis swaps the two on that axis.",
             "params": {},
@@ -36476,7 +36553,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 109,
+          "line": 132,
           "doc": {
             "summary": "The middle of the zone.",
             "params": {},
@@ -36492,7 +36569,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 112,
+          "line": 135,
           "doc": {
             "summary": "How big the zone is along each axis.",
             "params": {},
@@ -36512,7 +36589,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 118,
+          "line": 141,
           "doc": {
             "summary": "Moves both corners at once. They can be given in any order. On the next tick, players the zone no longer covers get {@cref Left} and players it now covers get {@cref Entered}.",
             "params": {},
@@ -36531,9 +36608,63 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 124,
+          "line": 147,
           "doc": {
             "summary": "Moves the zone so its middle is at \u0060center\u0060, keeping its size. Enter and leave events follow as for {@cref SetBounds}.",
+            "params": {},
+            "typeParams": {},
+            "exceptions": [],
+            "seeAlso": []
+          }
+        },
+        {
+          "kind": "method",
+          "name": "Follow",
+          "signature": "public Zone Follow(CBaseEntity entity, Vector3 offset = default)",
+          "parameters": [
+            "entity",
+            "offset"
+          ],
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
+          "line": 158,
+          "doc": {
+            "summary": "Keeps the middle of the zone on \u0060entity\u0060, plus \u0060offset\u0060. A hero the zone follows never counts as inside it. If the entity is removed, which a hero swap or a disconnect does to a hero, the zone turns off until you call this again.",
+            "returns": "This zone.",
+            "params": {},
+            "typeParams": {},
+            "exceptions": [],
+            "seeAlso": []
+          }
+        },
+        {
+          "kind": "method",
+          "name": "StopFollowing",
+          "signature": "public void StopFollowing()",
+          "parameters": [],
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
+          "line": 167,
+          "doc": {
+            "summary": "Leaves the zone where it is now.",
+            "params": {},
+            "typeParams": {},
+            "exceptions": [],
+            "seeAlso": []
+          }
+        },
+        {
+          "kind": "property",
+          "name": "Following",
+          "signature": "public CBaseEntity? Following { get; }",
+          "isStatic": false,
+          "isExtension": false,
+          "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
+          "line": 170,
+          "doc": {
+            "summary": "The entity the zone moves with, or null.",
             "params": {},
             "typeParams": {},
             "exceptions": [],
@@ -36550,7 +36681,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 130,
+          "line": 184,
           "doc": {
             "summary": "True if \u0060point\u0060 is inside the zone. Points exactly on the edge count as inside.",
             "params": {},
@@ -36569,7 +36700,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 133,
+          "line": 188,
           "doc": {
             "summary": "True if the player in \u0060slot\u0060 was inside at the last check.",
             "params": {},
@@ -36588,7 +36719,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 136,
+          "line": 191,
           "doc": {
             "params": {},
             "typeParams": {},
@@ -36603,7 +36734,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 139,
+          "line": 194,
           "doc": {
             "summary": "The players inside right now.",
             "params": {},
@@ -36619,7 +36750,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 150,
+          "line": 205,
           "doc": {
             "summary": "How many players are inside right now.",
             "params": {},
@@ -36636,7 +36767,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 159,
+          "line": 214,
           "doc": {
             "summary": "Forgets who is inside, without firing {@cref Left}. Players still inside get {@cref Entered} again on the next tick, which is useful when restarting a round.",
             "params": {},
@@ -36653,7 +36784,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 185,
+          "line": 240,
           "doc": {
             "summary": "Stops the zone for good. No more events fire, not even {@cref Left} for players still inside.",
             "params": {},
@@ -36670,7 +36801,7 @@
           "isStatic": false,
           "isExtension": false,
           "file": "managed/DeadworksManaged.Api/Utils/Zone.cs",
-          "line": 194,
+          "line": 249,
           "doc": {
             "params": {},
             "typeParams": {},
