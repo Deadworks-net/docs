@@ -7,7 +7,7 @@ sidebar_label: "Zones & beams"
 
 > **Namespace:** `DeadworksManaged.Api.Utils` for zones, `DeadworksManaged.Api` for beams
 
-A **zone** is an invisible box in the world that reports when a player walks into it or out of it. Use one for a finish line, a checkpoint or a safe area.
+A **zone** is an invisible box or sphere in the world that reports when a player walks into it or out of it. Use one for a finish line, a checkpoint or a safe area.
 
 A **beam** is a glowing line in the world that every player can see. Use beams to show players where a zone is.
 
@@ -84,6 +84,45 @@ var zone = Zone.FromCenter(
     center: new Vector3(0, 0, 100),
     size: new Vector3(200, 200, 200));
 ```
+
+## Create a round zone
+
+```csharp
+var circle = Zone.Sphere(center: new Vector3(0, 0, 64), radius: 300);
+```
+
+The radius is measured to a hero's feet.
+
+## Make a zone follow a hero
+
+`Zone.Around` creates a round zone that moves with an entity.
+
+```csharp
+var aura = Zone.Around(pawn, radius: 400);
+
+aura.Entered += (zone, player, other) =>
+{
+    Chat.PrintToChat(player, "You feel watched.");
+};
+```
+
+The hero the zone follows never counts as inside it.
+
+To make a box follow an entity, call `Follow`. The second value moves the zone away from the entity's position.
+
+```csharp
+finish.Follow(pawn, offset: new Vector3(0, 0, 50));
+```
+
+`StopFollowing` leaves the zone where it is.
+
+```csharp
+finish.StopFollowing();
+```
+
+:::warning
+The zone turns off when the entity is removed, such as when a hero's player disconnects. Call `Follow` with another entity to turn the zone back on.
+:::
 
 ## Send players back when they fall into a pit
 
@@ -196,11 +235,9 @@ var beam = CBeam.Create(start, end, width: 4f, color: Color.Red);
 To change it later:
 
 ```csharp
-beam.AcceptInput("Color", value: "0 255 0");
+beam.RenderColor = Color.Lime;
 beam.Width = 8f;
 ```
-
-The colour is red, green and blue, each from `0` to `255`. `beam.RenderColor` throws an exception.
 
 :::note
 A beam glows, so it always looks partly transparent. A black beam is invisible.

@@ -169,9 +169,11 @@ if (!pawn.IsAlive)
     pawn.ForceRespawn();
 ```
 
-:::warning
-Don't pass `respawnImmediately: true` to `Kill`. The player then stays dead until you call `ForceRespawn`.
-:::
+To kill a player and bring them back on the next tick:
+
+```csharp
+pawn.Kill(respawnImmediately: true);
+```
 
 ## Change a player's hero or team
 

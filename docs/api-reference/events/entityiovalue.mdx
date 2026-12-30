@@ -16,9 +16,11 @@ public readonly struct EntityIOValue
 ```
 
 **Namespace:** `DeadworksManaged.Api`  
-**Source:** [Events/EntityIOValue.cs#L13](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L13)
+**Source:** [Events/EntityIOValue.cs#L16](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L16)
 
 ## Notes
+
+A value sent with [`CBaseEntity.AcceptInput`](/api-reference/entities/cbaseentity#acceptinput) is always text. The number, boolean, vector and color accessors parse it, so `"7"` reads as 7 and `"1 2 3"` as a vector.
 
 Holds a pointer to the native `variant_t` for the duration of the hook callback. Do not retain an [`EntityIOValue`](/api-reference/events/entityiovalue) past the callback's return — the native pointer becomes invalid. If you need to retain the value, call the typed accessor (e.g. `AsString`) immediately and store the result.
 
@@ -34,7 +36,7 @@ The Source 2 field type of the underlying variant. [`FieldType.Void`](/api-refer
 public FieldType Type { get; }
 ```
 
-**Source:** [Events/EntityIOValue.cs#L21](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L21)
+**Source:** [Events/EntityIOValue.cs#L24](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L24)
 
 ### EntityIOValue.IsNull {#isnull}
 
@@ -46,7 +48,7 @@ True if the variant is null or holds no value.
 public bool IsNull { get; }
 ```
 
-**Source:** [Events/EntityIOValue.cs#L24](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L24)
+**Source:** [Events/EntityIOValue.cs#L27](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L27)
 
 ### EntityIOValue.Empty {#empty}
 
@@ -58,7 +60,7 @@ Empty/null variant value (no underlying native pointer).
 public static EntityIOValue Empty { get; }
 ```
 
-**Source:** [Events/EntityIOValue.cs#L94](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L94)
+**Source:** [Events/EntityIOValue.cs#L97](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L97)
 
 ## Methods
 
@@ -72,11 +74,11 @@ Returns the value as a string using Source 2's built-in formatter. Works for any
 public string AsString()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L27](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L27)
+**Source:** [Events/EntityIOValue.cs#L30](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L30)
 
 ### EntityIOValue.AsInt() {#asint}
 
-Converts the variant to a 32-bit signed integer. Returns 0 if the conversion is not supported.
+Converts the variant to a 32-bit signed integer. Returns 0 if it isn't a number.
 
 **Signature**
 
@@ -84,11 +86,11 @@ Converts the variant to a 32-bit signed integer. Returns 0 if the conversion is 
 public int AsInt()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L34](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L34)
+**Source:** [Events/EntityIOValue.cs#L37](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L37)
 
 ### EntityIOValue.AsInt64() {#asint64}
 
-Converts the variant to a 64-bit signed integer. Returns 0 if the conversion is not supported.
+Converts the variant to a 64-bit signed integer. Returns 0 if it isn't a number.
 
 **Signature**
 
@@ -96,7 +98,7 @@ Converts the variant to a 64-bit signed integer. Returns 0 if the conversion is 
 public long AsInt64()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L37](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L37)
+**Source:** [Events/EntityIOValue.cs#L40](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L40)
 
 ### EntityIOValue.AsUInt() {#asuint}
 
@@ -108,11 +110,11 @@ Converts the variant to a 32-bit unsigned integer.
 public uint AsUInt()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L40](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L40)
+**Source:** [Events/EntityIOValue.cs#L43](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L43)
 
 ### EntityIOValue.AsFloat() {#asfloat}
 
-Converts the variant to a 32-bit float. Returns 0 if the conversion is not supported.
+Converts the variant to a 32-bit float. Returns 0 if it isn't a number.
 
 **Signature**
 
@@ -120,11 +122,11 @@ Converts the variant to a 32-bit float. Returns 0 if the conversion is not suppo
 public float AsFloat()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L43](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L43)
+**Source:** [Events/EntityIOValue.cs#L46](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L46)
 
 ### EntityIOValue.AsDouble() {#asdouble}
 
-Converts the variant to a 64-bit float. Returns 0 if the conversion is not supported.
+Converts the variant to a 64-bit float. Returns 0 if it isn't a number.
 
 **Signature**
 
@@ -132,7 +134,7 @@ Converts the variant to a 64-bit float. Returns 0 if the conversion is not suppo
 public double AsDouble()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L46](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L46)
+**Source:** [Events/EntityIOValue.cs#L49](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L49)
 
 ### EntityIOValue.AsBool() {#asbool}
 
@@ -144,7 +146,7 @@ Converts the variant to a boolean.
 public bool AsBool()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L49](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L49)
+**Source:** [Events/EntityIOValue.cs#L52](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L52)
 
 ### EntityIOValue.AsVector3() {#asvector3}
 
@@ -156,7 +158,7 @@ Reads the variant as a 3D vector (Vector, QAngle, PositionVector). Returns zero 
 public Vector3 AsVector3()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L52](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L52)
+**Source:** [Events/EntityIOValue.cs#L55](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L55)
 
 ### EntityIOValue.AsVector2() {#asvector2}
 
@@ -168,7 +170,7 @@ Reads the variant as a 2D vector. Returns zero for other types.
 public Vector2 AsVector2()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L60](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L60)
+**Source:** [Events/EntityIOValue.cs#L63](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L63)
 
 ### EntityIOValue.AsVector4() {#asvector4}
 
@@ -180,7 +182,7 @@ Reads the variant as a 4D vector or quaternion. Returns zero for other types.
 public Vector4 AsVector4()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L68](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L68)
+**Source:** [Events/EntityIOValue.cs#L71](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L71)
 
 ### EntityIOValue.AsColor() {#ascolor}
 
@@ -192,7 +194,7 @@ Reads the variant as an RGBA color. Returns transparent black for non-color vari
 public Color AsColor()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L76](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L76)
+**Source:** [Events/EntityIOValue.cs#L79](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L79)
 
 ### EntityIOValue.AsEntity() {#asentity}
 
@@ -204,4 +206,4 @@ Resolves the variant as a [`CBaseEntity`](/api-reference/entities/cbaseentity). 
 public CBaseEntity? AsEntity()
 ```
 
-**Source:** [Events/EntityIOValue.cs#L87](https://github.com/Deadworks-net/deadworks/blob/72f4ea17/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L87)
+**Source:** [Events/EntityIOValue.cs#L90](https://github.com/Deadworks-net/deadworks/blob/0d2480d1/managed/DeadworksManaged.Api/Events/EntityIOValue.cs#L90)

@@ -64,16 +64,22 @@ In your code, read the property. It always holds the current value.
 
 ## Change your ConVar from the console
 
-Type the name by itself to see the current value. Type the name and a value to change it.
+Type the name by itself in the server console or RCON to see the current value. Type the name and a value to change it.
 
 ```text
 dw_my_plugin_damage
 dw_my_plugin_damage 1.5
 ```
 
-To let only the server console change it, add `ServerOnly = true`:
+Players can't change it from their own game console. To let staff change a setting in game, add a [command](commands) with a `Permission`.
+
+To let every player change it, add `ServerOnly = false`:
 
 ```csharp
-[ConVar("dw_my_plugin_damage", Description = "Damage multiplier", ServerOnly = true)]
-public float DamageMultiplier { get; set; } = 1.0f;
+[ConVar("dw_my_plugin_shuffle", Description = "Shuffle teams next round", ServerOnly = false)]
+public bool ShuffleTeams { get; set; }
 ```
+
+:::warning
+There is one value for the whole server, and no permission check. Any player can change it for everyone.
+:::

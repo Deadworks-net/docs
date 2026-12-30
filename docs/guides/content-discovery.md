@@ -428,6 +428,7 @@ Paths are relative to Deadlock's `game` directory.
 
 - Install each addon under its advertised name. The server names its addons to the connecting game, which mounts them by that name.
 - Never replace a map file the launcher did not install. Keep a map that ships with the game, or one the player placed there, even when its hash differs from the advertised one.
+- Do not rely on the install record alone for a map that ships with the game. Steam can restore the original file. Replace the map only while the file still has the hash the launcher recorded.
 - Write to a temporary file and rename it into place. The rename fails while the game has the old file open.
 
 #### UI bootstrap

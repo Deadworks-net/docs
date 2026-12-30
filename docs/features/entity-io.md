@@ -121,7 +121,7 @@ public HookResult OnSetMessage(EntityInputEvent e)
 }
 ```
 
-`e.Value` also has `AsInt`, `AsFloat`, `AsBool`, `AsVector3`, `AsColor` and `AsEntity`. `AsString` works for any type. A value sent with `AcceptInput` is always text. `AsInt` and `AsFloat` return `0` for text, even for a number such as `7`.
+`e.Value` also has `AsInt`, `AsFloat`, `AsBool`, `AsVector3`, `AsColor` and `AsEntity`. `AsString` works for any type. A value sent with `AcceptInput` is always text. The other methods read numbers from the text: `"7"` works with `AsInt`, and `"1 2 3"` works with `AsVector3`. `AsInt` and `AsFloat` return `0` for text that isn't a number.
 
 :::warning
 `e.Value` stops working once your method returns. Read it inside your method, and don't store it for later.

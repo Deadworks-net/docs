@@ -34,6 +34,37 @@ pawn.AddItem(ItemNames.upgrade_sprint_booster);
 
 A misspelled name doesn't compile. There are also `HeroNames`, `AbilityNames`, `ModifierNames` and `EntityNames`.
 
+## Let a player choose an item
+
+`OfferItems` shows the player up to 3 item cards. They get the one they pick for free.
+
+```csharp
+var offer = pawn.OfferItems(
+    [ItemNames.upgrade_ability_power_shard, ItemNames.upgrade_sprint_booster],
+    onPicked: item => Console.WriteLine($"Picked {item}"),
+    onSkipped: () => Console.WriteLine("Picked nothing"));
+```
+
+Items the player already owns are left out. Pass `corrupted: true` to offer the corrupted version of each item that has one.
+
+`OfferItems` returns `null` if the player owns every item or is in a Street Brawl draft. It throws an `ArgumentException` for more than 3 items or an item that doesn't exist.
+
+A new offer replaces the one the player has open. To close an offer yourself:
+
+```csharp
+offer?.Cancel();
+```
+
+`Cancel` runs neither `onPicked` nor `onSkipped`.
+
+:::warning
+The cards use the Christmas Broker's menu. The Broker is off by default, and `OfferItems` returns `null` while it's off. Turn it on first:
+
+```csharp
+ConVars.citadel_christmas_broker_enabled.Value = true;
+```
+:::
+
 ## Read or change any field
 
 `.Schema` gives you every field the game has for an entity, under the game's own names.

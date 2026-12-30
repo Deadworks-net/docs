@@ -125,6 +125,8 @@ UI.Panel("board").On("move", e =>
 });
 ```
 
+The player's game removes `;` and line breaks from every value it sends.
+
 ## Let a player use their mouse
 
 Players can't click a panel while they are aiming. Free their cursor with `RequestCursor`, and give it back with `ReleaseCursor`.

@@ -143,9 +143,7 @@ info.DamageFlags = TakeDamageFlags.ForceDeath | TakeDamageFlags.AllowSuicide;
 target.TakeDamage(info);
 ```
 
-:::warning
-Always give the hit an attacker. A deadly `TakeDamage` without one crashes the server.
-:::
+Without an attacker, the hit counts as the target's own damage.
 
 ## Change how a hit behaves
 

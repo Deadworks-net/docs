@@ -8,7 +8,7 @@ slug: "/api-reference"
 
 # API Reference
 
-Every public type in `DeadworksManaged.Api`, generated from the Deadworks source at commit [`72f4ea1`](https://github.com/Deadworks-net/deadworks/tree/72f4ea17). Each member lists its signature and a link to its source. If you're new to Deadworks, start with the [Features](/features/commands) pages instead; they show how to do common things.
+Every public type in `DeadworksManaged.Api`, generated from the Deadworks source at commit [`0d2480d`](https://github.com/Deadworks-net/deadworks/tree/0d2480d1). Each member lists its signature and a link to its source. If you're new to Deadworks, start with the [Features](/features/commands) pages instead; they show how to do common things.
 
 ## Plugin
 
@@ -19,7 +19,7 @@ Every public type in `DeadworksManaged.Api`, generated from the Deadworks source
 | [`DeadworksPluginBase`](/api-reference/plugin/deadworkspluginbase) | Optional base class for plugins. Provides direct access to [`ITimer`](/api-reference/timers/itimer) via a `Timer` property without needing interface casts or using aliases. |
 | [`GameRules`](/api-reference/plugin/gamerules) | Provides access to CCitadelGameRules data. Automatically resolved when the citadel_gamerules proxy entity is created/destroyed. |
 | [`GlobalVars`](/api-reference/plugin/globalvars) | Provides access to CGlobalVars (engine global variables such as curtime, tickcount, etc.). |
-| [`ItemInfo`](/api-reference/plugin/iteminfo) | Lookups against item definitions by internal name (e.g. `"upgrade_echo_shard"`). These read the item's VData, so they work before the item has ever been granted. |
+| [`ItemInfo`](/api-reference/plugin/iteminfo) | Lookups against item definitions by internal name (e.g. `"upgrade_ability_power_shard"`). These read the item's VData, so they work before the item has ever been granted. |
 | [`KeyValues3`](/api-reference/plugin/keyvalues3) | Wraps a native KeyValues3 handle. Create with `new KeyValues3()`, set typed members, pass to [`CBaseEntity.AddModifier`](/api-reference/entities/cbaseentity#addmodifier), then dispose. Must be disposed explicitly - no finalizer (unsafe to call native from GC thread). |
 | [`PlayerCamera`](/api-reference/plugin/playercamera) | Moves a player's camera without moving their hero: pull it back, zoom, point it somewhere else and hold it there. Get one from [`CCitadelPlayerController.Camera`](/api-reference/entities/ccitadelplayercontroller#camera). |
 | [`Precache`](/api-reference/plugin/precache) | Resource precaching. Call `AddResource` during `IDeadworksPlugin.OnPrecacheResources` to ensure particles, models, and other resources are loaded before use. |
@@ -248,7 +248,7 @@ Every public type in `DeadworksManaged.Api`, generated from the Deadworks source
 | Type | Description |
 |------|-------------|
 | [`PawnExtensions`](/api-reference/utils/pawnextensions) | Common things to do to a player's hero: hold them in place and kill them. With `using DeadworksManaged.Api.Utils;` they're available on every [`CCitadelPlayerPawn`](/api-reference/entities/ccitadelplayerpawn). |
-| [`Zone`](/api-reference/utils/zone) | A box in the world that tells you when players walk into it and out of it, through `Entered` and `Left`. Use it for checkpoints, start and finish lines, reset areas, safe areas, or anything else you'd otherwise check by hand every frame. |
+| [`Zone`](/api-reference/utils/zone) | A box or sphere in the world that tells you when players walk into it and out of it, through `Entered` and `Left`. Use it for checkpoints, start and finish lines, reset areas, safe areas, or anything else you'd otherwise check by hand every frame. |
 
 ## Permissions
 

@@ -25,7 +25,17 @@ pawn.AddModifier("modifier_citadel_knockdown");
 
 ## Make a modifier last a set time
 
-Put a `duration`, in seconds, in a `KeyValues3` and pass it along.
+Pass the time after the name.
+
+```csharp
+pawn.AddModifier("modifier_citadel_knockdown", 3.Seconds());
+```
+
+The time must be more than `0`. See [Timers](timers) for the other ways to write a time.
+
+## Set a modifier's other values
+
+Put the values in a `KeyValues3` and pass it along. `duration` is in seconds.
 
 ```csharp
 using var kv = new KeyValues3();
@@ -45,7 +55,7 @@ pawn.RemoveModifier("modifier_citadel_knockdown");
 `AddModifier` also returns the modifier it added. Keep it to remove that exact modifier later.
 
 ```csharp
-var modifier = pawn.AddModifier("modifier_citadel_knockdown", kv);
+var modifier = pawn.AddModifier("modifier_citadel_knockdown", 3.Seconds());
 
 pawn.RemoveModifier(modifier);
 ```
@@ -71,7 +81,7 @@ foreach (var modifier in pawn.ModifierProp.Modifiers)
 Some modifiers read their numbers, like how much to slow by, from the ability or item they come from. Give them those numbers yourself with `abilityValues`.
 
 ```csharp
-pawn.AddModifier("ability_doorman_bomb/debuff", kv: kv,
+pawn.AddModifier("ability_doorman_bomb/debuff", 3.Seconds(),
     abilityValues: new() { ["SlowPercent"] = 100.0f });
 ```
 

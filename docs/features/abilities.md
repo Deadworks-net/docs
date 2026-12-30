@@ -27,6 +27,8 @@ pawn.AddItem("upgrade_sprint_booster", enhanced: true);
 
 `AddItem` returns `null` if it can't give the item.
 
+To let the player choose between items, see [Let a player choose an item](game-library#let-a-player-choose-an-item).
+
 ## Take an item away
 
 ```csharp
