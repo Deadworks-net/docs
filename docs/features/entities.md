@@ -77,6 +77,8 @@ if (pawn != null)
 }
 ```
 
+A base class matches every class that derives from it. `As<CCitadelBaseAbility>()` works on any ability. `Entities.ByClass` matches the same way.
+
 `entity.DesignerName` is its name, like `"npc_boss_tier3"`.
 
 ## Move an entity
@@ -89,6 +91,15 @@ entity.Teleport(
 ```
 
 Pass `null` for any value to leave unchanged. `entity.Position` is the current position.
+
+## Change how an entity looks
+
+```csharp
+prop.SetScale(2f);
+prop.RenderColor = Color.Red;
+```
+
+`1` is the normal scale. `Color.White` removes the tint. Only entities with a model have a `RenderColor`. On any other entity, reading or setting it throws an exception. Check `IsModelEntity` first.
 
 ## Remove an entity
 

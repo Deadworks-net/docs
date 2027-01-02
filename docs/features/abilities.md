@@ -27,6 +27,8 @@ pawn.AddItem("upgrade_sprint_booster", enhanced: true);
 
 `AddItem` returns `null` if it can't give the item.
 
+To let the player choose between items, see [Let a player choose an item](game-library#let-a-player-choose-an-item).
+
 ## Take an item away
 
 ```csharp
@@ -62,13 +64,13 @@ foreach (var ability in pawn.AbilityComponent.Abilities)
 Some items, like Echo Shard, only work once they are attached to one of the hero's abilities. Say which ability when you give the item.
 
 ```csharp
-pawn.AddItem("upgrade_echo_shard", EAbilitySlot.Signature1);
+pawn.AddItem("upgrade_ability_power_shard", EAbilitySlot.Signature1);
 ```
 
 The game doesn't allow every pairing. To find out why one failed, use `TryAddItem`:
 
 ```csharp
-var result = pawn.TryAddItem("upgrade_echo_shard", EAbilitySlot.Signature4, out var item);
+var result = pawn.TryAddItem("upgrade_ability_power_shard", EAbilitySlot.Signature4, out var item);
 
 if (result != ImbueResult.Success)
     Console.WriteLine($"Couldn't give the item: {result}");

@@ -41,8 +41,12 @@ Use `AttachedTo` to make the effect follow the player.
 ```csharp
 var particle = CParticleSystem.Create("particles/abilities/bull_drain.vpcf")
     .AttachedTo(pawn)
+    .AtPosition(pawn.Position + Vector3.UnitZ * 50)
+    .WithControlPoint(1, targetEntity)
     .Spawn();
 ```
+
+This effect needs [control point](#set-an-effects-control-points) 1. Without it, nothing shows.
 
 `AttachedTo` works with any [entity](entities), not only players.
 
@@ -75,7 +79,7 @@ particle.Start();
 To create an effect that doesn't play until you call `Start()`, add `StartActive(false)`:
 
 ```csharp
-var particle = CParticleSystem.Create("particles/abilities/bull_drain.vpcf")
+var particle = CParticleSystem.Create("particles/upgrades/mystical_piano_hit.vpcf")
     .AtPosition(position)
     .StartActive(false)
     .Spawn();
@@ -84,7 +88,7 @@ var particle = CParticleSystem.Create("particles/abilities/bull_drain.vpcf")
 ## Rotate an effect
 
 ```csharp
-var particle = CParticleSystem.Create("particles/abilities/bull_drain.vpcf")
+var particle = CParticleSystem.Create("particles/upgrades/mystical_piano_hit.vpcf")
     .AtPosition(position)
     .WithAngles(new Vector3(0, 90, 0))
     .Spawn();
@@ -95,7 +99,7 @@ The angles are pitch, yaw and roll, in degrees.
 ## Change an effect's colour
 
 ```csharp
-var particle = CParticleSystem.Create("particles/abilities/bull_drain.vpcf")
+var particle = CParticleSystem.Create("particles/upgrades/mystical_piano_hit.vpcf")
     .AtPosition(position)
     .WithTint(Color.Red, 1)
     .Spawn();
@@ -105,7 +109,7 @@ The number is the control point the effect reads its colour from. The control po
 
 ## Set an effect's control points
 
-Many effects read extra values, such as a size or an end point, from numbered control points. Which numbers an effect uses depends on the effect.
+Many effects read extra values, such as a size or an end point, from numbered control points. Which numbers an effect uses depends on the effect. An effect can stay invisible until you set the ones it needs.
 
 ```csharp
 var particle = CParticleSystem.Create("particles/abilities/bull_drain.vpcf")

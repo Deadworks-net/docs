@@ -105,7 +105,7 @@ Pass a function instead of a value. It runs straight away, then every tick. This
 graph.Override(HeroAnimParameters.CrouchFraction, () => 1f - (float)pawn.Health / pawn.MaxHealth);
 ```
 
-If the function throws, the override ends and the error goes to the server console. Setting `Value` stops the function.
+If the function throws on its first run, `Override` throws the same exception. If it throws later, the override ends and the error goes to the server console. Setting `Value` stops the function.
 
 ## Share a parameter with other plugins
 

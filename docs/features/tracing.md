@@ -11,20 +11,44 @@ A trace draws an invisible line through the world and tells you the first thing 
 
 ## Trace a line between two points
 
-```csharp
-var result = Trace.Ray(start, end);
+Copy this method into your plugin. The other examples on this page use it.
 
-if (result.DidHit)
+```csharp
+static CGameTrace TraceLine(Vector3 start, Vector3 end, InteractionLayer layers, CBaseEntity? ignore = null)
 {
-    Console.WriteLine($"Hit something at {result.HitPosition}");
+    var trace = CGameTrace.Create();
+
+    Trace.SimpleTrace(
+        start, end,
+        RayType_t.Line, RnQueryObjectSet.All,
+        layers, InteractionLayer.None, InteractionLayer.None,
+        CollisionGroup.CitadelBullet, ref trace,
+        filterEntity: ignore);
+
+    return trace;
+}
+```
+
+Then trace a line with it:
+
+```csharp
+var trace = TraceLine(start, end, InteractionLayer.Solid);
+
+if (trace.DidHit)
+{
+    Console.WriteLine($"Hit something at {trace.HitPoint}");
 }
 ```
 
 `DidHit` is `false` when the line reached `end` without touching anything.
 
+:::warning
+`Trace.Ray` also hits invisible areas, such as the one around a team's base. Inside one, it always stops at `start`. Use `TraceLine` instead.
+:::
+
 ## Find what a player is looking at
 
-Start at the player's eyes and trace in the direction they are facing. Pass the player as `ignore`, or the line hits them first.
+Start at the player's eyes and trace in the direction they are facing. Pass the player as `ignore`, or the line can hit them first.
 
 ```csharp
 [Command("lookat")]
@@ -37,10 +61,10 @@ public void CmdLookAt(Caller caller)
     var start = pawn.EyePosition;
     var end = start + ForwardFromAngles(pawn.EyeAngles) * 5000f;
 
-    var result = Trace.Ray(start, end, ignore: pawn);
+    var trace = TraceLine(start, end, InteractionLayer.Solid | InteractionLayer.Player, ignore: pawn);
 
-    if (result.DidHit)
-        caller.Reply($"You are looking at {result.HitPosition}");
+    if (trace.DidHit)
+        caller.Reply($"You are looking at {trace.HitPoint}");
     else
         caller.Reply("You are looking at nothing.");
 }
@@ -61,12 +85,12 @@ static Vector3 ForwardFromAngles(Vector3 angles)
 
 ## Find out what was hit
 
-`result.Trace.HitEntity` is the [entity](entities) the line hit.
+`trace.HitEntity` is the [entity](entities) the line hit. Add `InteractionLayer.Player`, or the line goes through heroes.
 
 ```csharp
-var result = Trace.Ray(start, end, ignore: pawn);
+var trace = TraceLine(start, end, InteractionLayer.Solid | InteractionLayer.Player, ignore: pawn);
 
-var target = result.Trace.HitEntity?.As<CCitadelPlayerPawn>();
+var target = trace.HitEntity?.As<CCitadelPlayerPawn>();
 if (target != null)
 {
     // The line hit another player's hero
@@ -77,11 +101,11 @@ if (target != null)
 ## Find how far away something is
 
 ```csharp
-var result = Trace.Ray(start, end, ignore: pawn);
+var trace = TraceLine(start, end, InteractionLayer.Solid, ignore: pawn);
 
-if (result.DidHit)
+if (trace.DidHit)
 {
-    float distance = Vector3.Distance(start, result.HitPosition);
+    float distance = Vector3.Distance(start, trace.HitPoint);
 }
 ```
 
@@ -93,11 +117,11 @@ Trace straight down, and only let the line hit solid things.
 var start = pawn.Position;
 var end = start - Vector3.UnitZ * 10000f;
 
-var result = Trace.Ray(start, end, InteractionLayer.Solid, ignore: pawn);
+var trace = TraceLine(start, end, InteractionLayer.Solid, ignore: pawn);
 
-if (result.DidHit)
+if (trace.DidHit)
 {
-    Vector3 ground = result.HitPosition;
+    Vector3 ground = trace.HitPoint;
 }
 ```
 
@@ -107,10 +131,10 @@ The third argument says which kinds of thing stop the line. Join more than one w
 
 ```csharp
 // Walls, floors and other solid things
-Trace.Ray(start, end, InteractionLayer.Solid);
+TraceLine(start, end, InteractionLayer.Solid);
 
-// Solid things, and the hitboxes of players and NPCs. This is the default
-Trace.Ray(start, end, InteractionLayer.Solid | InteractionLayer.Hitbox);
+// Solid things, heroes and NPCs
+TraceLine(start, end, InteractionLayer.Solid | InteractionLayer.Player | InteractionLayer.Npc);
 ```
 
 ## Check whether one player can see another
@@ -130,7 +154,7 @@ Trace.SimpleTrace(
 bool canSee = !trace.DidHit;
 ```
 
-`Trace.Ray` can only ignore one entity, so this uses `Trace.SimpleTrace`, which can ignore two.
+`TraceLine` can only ignore one entity, so this uses `Trace.SimpleTrace`, which can ignore two.
 
 ## See also
 

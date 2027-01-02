@@ -113,6 +113,12 @@ NetMessages.Send(msg, RecipientFilter.All);
 
 See [Networking](networking) for sending it to only some players.
 
+To announce something to one player, use `HudAnnounce`:
+
+```csharp
+controller.HudAnnounce("ROUND 2", "Fight!");
+```
+
 ## Print to a player's console
 
 ```csharp

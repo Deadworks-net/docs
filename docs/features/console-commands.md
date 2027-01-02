@@ -44,6 +44,8 @@ The server console (and RCON) can run every console command, whatever its permis
 | `dw_plugin <list\|enable\|disable\|commands> [name]` | Server console or `deadworks.plugins.manage` | Lists, enables, disables or shows the commands of installed plugins. Keeps enabled and disabled plugins across restarts. `name` must be an installed plugin (from `plugins/` or `builtin/`), otherwise `There's no plugin called '<name>'. Run dw_plugin list to see them.` |
 | `dw_reloadconfig [name]` | Server console or `deadworks.config.reload` | Reloads the config of every plugin, or of the named one. |
 | `dw_penalties_reload` | Server console or `deadworks.penalties.reload` | Re-reads bans, gags and mutes after you edit `penalties.jsonc` by hand. |
+| `dw_schema_verify` | Server console | Checks the [game library](game-library) against the running game and lists the fields the game no longer has. |
+| `dw_animgraph [entity index]` | Server console | Lists each hero's [animation graph](animation#list-a-graphs-parameters), or prints the parameters of one entity's graph. |
 | `dw_perm_*`, `dw_role_*` | See [How permissions work](../guides/admins-and-permissions#console-commands) | Manages roles and permissions. |
 
 The built-in commands are ordinary commands, so server owners can change who can run them in [`overrides.jsonc`](../guides/admins-and-permissions#overridesjsonc), like any plugin's.

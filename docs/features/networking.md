@@ -97,7 +97,7 @@ Take an `IncomingMessageContext` instead.
 
 ```csharp
 [NetMessageHandler]
-public HookResult OnChatMsgFromPlayer(IncomingMessageContext<CCitadelUserMsg_ChatMsg> ctx)
+public HookResult OnChatMsgFromPlayer(IncomingMessageContext<CCitadelClientMsg_ChatMsg> ctx)
 {
     var sender = Players.FromSlot(ctx.SenderSlot);
 

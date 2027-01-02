@@ -10,7 +10,7 @@ sidebar_label: "UI panels"
 A panel is a box on a player's screen that your plugin controls. It can hold text, images and buttons the player can click.
 
 :::note Requires the launcher
-Players only see panels if they joined through the Deadworks launcher. Without it they see nothing.
+Players only see panels if they joined through the Deadworks launcher. Without it the panels don't show.
 :::
 
 ## Show a panel to a player
@@ -124,6 +124,8 @@ UI.Panel("board").On("move", e =>
     int cell = int.Parse(e.ArgAt(0));
 });
 ```
+
+The player's game removes `;` and line breaks from every value it sends.
 
 ## Let a player use their mouse
 

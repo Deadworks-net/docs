@@ -10,6 +10,8 @@ pagination_next: getting-started/server-admins/install-plugins
 [Deadworks.net](https://deadworks.net) rents Deadlock servers with Deadworks set up and automatically updated. Plugins, admins, maps and content are managed from its interface, so you can skip the rest of this guide.
 :::
 
+The Deadworks launcher from [deadworks.net](https://deadworks.net) can also install and run a server on this PC, from its **Host** tab. This guide sets one up by hand.
+
 On Linux, run the server in Docker instead: see [1a. Run a server (Docker)](run-a-server-docker).
 
 ## Requirements
